@@ -1,0 +1,24 @@
+--- a/campaign/build-guides.py
++++ b/campaign/build-guides.py
+@@ -283,2 +283,3 @@
+ <blockquote data-label="Copy private updates request">We’re happy to receive photos privately through our family account. Please don’t include our child in group posts to other families, public newsletters, websites, social media or promotional material. If the app can’t limit who sees a photo, a written update is fine. Could you confirm how you’ve recorded this and how relief staff and visiting photographers will know?</blockquote>
++<p>Does your centre use Storypark? <a href="/storypark-privacy/#group-stories">Ask about switching off group stories for your child</a> and how staff check the background of each photo.</p>
+ <h2>If you would prefer no photos at all</h2>
+@@ -310,3 +311,3 @@
+ <blockquote data-label="Copy newsletter note">Would you like to change how we share photos of your child? Please speak to us privately about learning records, group updates, newsletters and public posts. Tell us which uses you’re comfortable with. We’ll explain the available options and how to update your preferences.</blockquote>
+-<p>Before sending, add a named contact. Read <a href="https://www.acecqa.gov.au/sites/default/files/2025-06/NQF%20Online%20Safety%20Guide_1.pdf">ACECQA’s online safety guide for early learning services</a> and <a href="https://www.esafety.gov.au/newsroom/blogs/sharing-school-imagery-in-the-age-of-ai-risks-deepfakes-and-how-to-protect-students-and-staff">eSafety’s guidance on publishing school images</a>.</p>
++<p>Before sending, add a named contact. Read <a href="https://www.esafety.gov.au/key-topics/online-tools-and-features/photo-and-video-sharing">eSafety’s advice on sharing photos and videos of children</a> and <a href="https://www.esafety.gov.au/newsroom/blogs/sharing-school-imagery-in-the-age-of-ai-risks-deepfakes-and-how-to-protect-students-and-staff">its guidance on publishing school images</a>.</p>
+ <script defer src="/activities.js"></script>
+@@ -317,2 +318,7 @@
+ <p>A child can also appear in the background without being tagged. Checking the list of names won’t catch that. <a href="https://help.storypark.com/en/articles/56240-what-can-different-people-see-on-storypark">Storypark describes how names appear to different viewers</a>. Hiding a surname still leaves a face visible.</p>
++<h2 id="group-stories">Can we keep private updates and skip group stories?</h2>
++<p>Ask the centre to check your child’s profile. <a href="https://help.storypark.com/en/articles/56091-educators-edit-or-archive-a-child-s-profile">Storypark’s educator guide</a> says turning off group stories stops educators at that service from selecting your child’s profile in a story with two or more children’s profiles. The steps can differ if the centre uses Storypark Chapter 2 or manages enrolments through another system.</p>
++<blockquote data-label="Copy a Storypark request">We’d like private updates only. Could you turn off group stories for our child and confirm who can see individual updates? Please keep our child in the activity and leave them out of photos and videos shared with other families, even in the background. A written update is fine too.</blockquote>
++<p>The setting controls whose profile staff select. Your child could still be in the background of someone else’s photo. Don’t assume the change removes old photos or ends anyone’s existing access. Ask who can still open earlier stories and what can be removed. Someone may already have saved a copy.</p>
++<p><a href="/photo-request/">Write a photo request</a> · <a href="/school-photo-consent/#remove-photo">Ask for an existing photo to be taken down</a></p>
+ <h2>Does Storypark Assist send photos to AI companies?</h2>
+@@ -419,3 +425,3 @@
+ tool=tool.replace(' · Parent draft','').replace('Copy puts the message on your clipboard.', 'The starting choice is no photos. Both options decline video. Copy puts the message on your clipboard.')
+-tool=tool.replace('</main>','<p><a href="/school-photo-consent/">Back to school photo choices and removal requests</a></p></main>')
++tool=tool.replace('</main>','<p>Using Storypark? <a href="/storypark-privacy/#group-stories">See what to ask about group stories</a>.</p><p><a href="/school-photo-consent/">Back to school photo choices and removal requests</a></p></main>')
+ (root/'photo-request').mkdir(exist_ok=True)
