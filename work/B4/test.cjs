@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
-const url = pathToFileURL(__dirname + '/index.html').href;
+const url = pathToFileURL(process.env.PHOTO_TOOL || __dirname + '/index.html').href;
 
 (async () => {
   const browser = await chromium.launch();

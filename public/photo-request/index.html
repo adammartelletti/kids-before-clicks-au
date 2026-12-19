@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://kidsbeforeclicks.au/photo-request/">
+<meta name="description" content="Prepare a private message to a school about how to use photos of your child. No names or account needed.">
+<title>Choose who sees school photos | Kids Before Clicks Australia</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #172f40; background: #f7f6ef; font: 1.1rem/1.5 system-ui, sans-serif }
+main { margin: auto; max-width: 44rem; padding: 2rem 1rem }
+h1, h2 { font-family: Georgia, serif; line-height: 1.12; margin: .5em 0 }
+h1 { font-size: clamp(2rem, 6vw, 3rem) }
+strong, #status { color: #075950 }
+fieldset { margin: 1rem 0; border: 0; padding: 0; min-width: 0 }
+legend { font-weight: bold; padding: 0 }
+label { display: flex; align-items: start; gap: .75rem; background: white; padding: .85rem; margin-top: .5rem; border: 1px solid #617880; border-radius: .5rem; cursor: pointer }
+label:has(:checked) { background: #ddf4ea; border-color: #075950 }
+input { flex: none; width: 1.3rem; height: 1.3rem; margin: .18rem 0 0; accent-color: #075950 }
+:focus-visible, label:focus-within { outline: 3px solid #993900; outline-offset: 2px }
+textarea, button { font: inherit; border-radius: .5rem; padding: .75rem; border: 2px solid #075950 }
+textarea { display: block; color: inherit; width: 100%; field-sizing: content; resize: vertical }
+button { font-weight: bold; color: white; background: #075950; margin-top: .75rem; cursor: pointer }
+#reset { background: white; color: #075950 }
+#status { margin-top: .5rem; min-height: 1.5em; font-weight: bold }
+</style>
+</head>
+<body>
+<main>
+<strong>Kids Before Clicks Australia</strong>
+<h1>Choose who sees school photos</h1>
+<p>The school photo form has one yes or no box. What if you’d love a private update but want to keep photos off social media?</p>
+<p>Prepare a message here, then use the school’s private channel and check which form to complete. This page doesn’t save or send your choices. The starting choice is no photos. Both options decline video. Copy puts the message on your clipboard.</p>
+<div id="tool" hidden>
+<fieldset>
+<legend>Can staff take photos of your child?</legend>
+<label><input type="radio" name="photos" id="none" checked>No photos or videos. Ask for written updates.</label>
+<label><input type="radio" name="photos" id="private">Yes, for private learning updates to our family. I’ll choose any extra uses below.</label>
+</fieldset>
+<fieldset id="extra" hidden>
+<legend>Which extra uses are OK?</legend>
+Leave all four unticked for private, individual photos only.
+<label><input type="checkbox" id="group">Include my child in group shots for the uses I’ve chosen.</label>
+<label><input type="checkbox" id="app">Share photos with other class families in the school app.</label>
+<label><input type="checkbox" id="web">Publish photos on the school’s public website.</label>
+<label><input type="checkbox" id="social">Post photos on the school’s public social media accounts.</label>
+</fieldset>
+<h2 id="heading">Your message</h2>
+<p id="hint">Review the wording before you copy. To copy by hand, select the text and choose Copy. You can edit it after pasting.</p>
+<textarea id="message" aria-labelledby="heading" aria-describedby="hint" readonly rows="12"></textarea>
+<button type="button" id="copy">Copy message</button>
+<button type="button" id="reset">Reset to no photos</button>
+<p id="status" role="status"></p>
+</div>
+<div id="manual">
+<h2>Write your own request</h2>
+<p>Copy one option by hand. Add any extra uses you’re happy with and ask the school to confirm.</p>
+<p><strong>No photos.</strong> Please don’t take, upload or share photos or videos of my child, even in the background. Please send a written update instead.</p>
+<p><strong>Private updates.</strong> I’m happy for staff to take individual photos for private learning updates to our family only. Please ask me before any other use, including group shots, class app posts, the school website or public social media.</p>
+</div>
+<h2>What happens next?</h2>
+<p>Ask how your child can stay in the activity and how visitors will know your choices. If a photo is already up, share the link and date privately with the school. Ask what can be taken down and where copies may remain.</p>
+<p><a href="/school-photo-consent/">Back to school photo choices and removal requests</a></p></main>
+<script>
+const byId = id => document.getElementById(id);
+const message = byId('message');
+const extra = byId('extra');
+const statusLine = byId('status');
+const uses = [
+  ['group', 'include my child in group shots'],
+  ['app', 'share photos with other class families in the school app'],
+  ['web', 'publish photos on the school’s public website'],
+  ['social', 'post photos on the school’s public social media accounts']
+];
+
+function update() {
+  const photos = byId('private').checked;
+  extra.hidden = !photos;
+  const lines = ['Hello, could you please record these photo choices for my child?', ''];
+  if (photos) {
+    lines.push('I’m happy for staff to take photos for private learning updates to our family.');
+    for (const [id, use] of uses) {
+      lines.push((byId(id).checked ? 'It’s OK to ' : 'Please don’t ') + use + (id === 'group' && byId(id).checked ? ' for the uses agreed here.' : '.'));
+    }
+    lines.push('Please ask first about any other use, including newsletters and advertising. No videos, please. If you can’t follow these choices, please send a private note instead.',
+      '', 'Please check with my child too and stop if they say no or turn away.');
+  } else {
+    for (const [id] of uses) byId(id).checked = false;
+    lines.push('Please don’t take, upload or share photos or videos of my child, even in the background. Please send a written update instead. If you need an image for a record, could you explain why, who can see it and how long you’ll keep it?', '');
+  }
+  lines.push('Please keep my child in the activity. How will relief staff and visiting photographers know our choices?', '', 'Could you confirm what you can put in place and let me know if there’s a form to complete? Thank you.');
+  message.value = lines.join('\n');
+  statusLine.textContent = photos ? 'Message updated. Check each use below the first paragraph.' : 'Message updated for no photos or videos.';
+}
+
+byId('tool').addEventListener('change', update);
+byId('reset').addEventListener('click', () => {
+  byId('none').checked = true;
+  update();
+  byId('none').focus();
+  statusLine.textContent = 'Reset to no photos or videos. Your clipboard is unchanged.';
+});
+byId('copy').addEventListener('click', async () => {
+  const text = message.value;
+  try {
+    await navigator.clipboard.writeText(text);
+    statusLine.textContent = message.value === text ? 'Copied. Paste into a private message to the school.' : 'An earlier message was copied. Copy again for your latest choices.';
+  } catch {
+    message.focus();
+    message.select();
+    statusLine.textContent = 'Copy blocked. Use your device’s Copy command on the selected message.';
+  }
+});
+update();
+statusLine.textContent = '';
+byId('tool').hidden = false;
+byId('manual').hidden = true;
+</script>
+</body>
+</html>

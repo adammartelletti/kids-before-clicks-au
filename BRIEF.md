@@ -25,7 +25,7 @@ Keep the Ella film prominent and click-to-load. Continue the parent column and r
 
 ## Starting position
 
-- The [live site](https://kidsbeforeclicks.au/) has 21 pages and a [24-service directory](https://kidsbeforeclicks.au/school-apps/). The [security review](https://kidsbeforeclicks.au/app-security/) covers a subset. Directory inclusion says nothing about security or endorsement.
+- The [live site](https://kidsbeforeclicks.au/) has 22 pages and a [24-service directory](https://kidsbeforeclicks.au/school-apps/). The [security review](https://kidsbeforeclicks.au/app-security/) covers a subset. Directory inclusion says nothing about security or endorsement.
 - [Facebook](https://www.facebook.com/profile.php?id=61597465244337), [YouTube](https://www.youtube.com/@KidsBeforeClicksAU) and [LinkedIn](https://www.linkedin.com/company/kids-before-clicks-australia/) were set up earlier. Check current publication status before proposing any repost. The two local MP4s are working materials.
 - Search Console was verified earlier. Current page coverage and actual consented GA4 collection need checking. Sitemap inclusion does not establish indexing. Previous intermittent Mac DNS failures stopped during checks. No permanent local override was installed.
 - Independent parent-led project. No incorporation, charity registration or donation programme has been confirmed. The LinkedIn category is not evidence of legal status. No outreach campaign is running under this brief.

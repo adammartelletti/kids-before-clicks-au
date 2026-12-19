@@ -50,7 +50,7 @@ for url, report in reports.items():
         assert dest.is_file(), (url, link)
         if target.fragment:
             assert target.fragment in reports[base.rstrip('/') + target.path].ids, (url, link)
-for slug in ('online-grooming', 'scary-videos', 'online-coercion', 'sit-with-them'):
+for slug in ('online-grooming', 'scary-videos', 'photo-request', 'online-coercion', 'sit-with-them'):
     assert 'measurement.js' not in pages[base + slug + '/'].read_text(), slug
 apps = json.loads(Path(__file__).with_name('apps.json').read_text())
 assert len({app[0] for app in apps}) == len(apps)

@@ -1,4 +1,6 @@
 import json
+import shutil
+import re
 from pathlib import Path
 from html import escape
 from hashlib import sha256
@@ -61,11 +63,20 @@ guide('schools','Online safety at primary school','A ten-minute staff briefing f
 <blockquote>Tonight, let your child teach you their favourite game for five minutes. Ask, “Who can join?” and “What happens if you leave?” Tell them, “Even if you broke a rule, you won’t be in trouble for asking me for help.” Get the free family sheet at kidsbeforeclicks.au/sit-with-them.pdf. Please raise concerns privately with the school and keep children’s details out of group chats.</blockquote>
 <h2>Minute 10 · Agree on a follow-up</h2><p>Decide who will check in with the student and when. For the school-wide activity, ask families next week whether they tried the conversation. No names, screenshots or incident details needed.</p>
 """)
-guide('roblox-parental-controls','Roblox parental controls and chat','When your child asks for Roblox, ask them to show you the particular game they have in mind. Who else is in it? Can they talk to each other?',"""
+work=source.parent/'work'
+shutil.copyfile(work/'B1/photo-choices.pdf',root/'photo-choices.pdf')
+shutil.copyfile(work/'B2/parent.mp4',root/'roblox-chat.mp4')
+subtitles=(work/'B2/parent.srt').read_text()
+(root/'roblox-chat.vtt').write_text('WEBVTT\n\n'+re.sub(r'(?<=\d),(?=\d{3})','.',subtitles))
+transcript=' '.join(escape(line) for line in subtitles.splitlines() if line and not line[0].isdigit())
+guide('roblox-parental-controls','Roblox parental controls and chat','When your child asks for Roblox, ask them to show you the particular game they have in mind. Who else is in it? Can they talk to each other?',f"""
+<section class="short"><video controls playsinline preload="metadata" width="300" height="533" aria-label="Checking Roblox chat together">
+<source src="/roblox-chat.mp4" type="video/mp4"><track kind="captions" src="/roblox-chat.vtt" srclang="en" label="English">
+</video><div><h2>Before the next round</h2><p>Watch this 51-second guide with your child. It’s silent, with all the words on screen.</p><details><summary>Read the transcript</summary><p>{transcript}</p></details><a href="/roblox-chat.mp4" download>Download the video (MP4)</a></div></section>
 <h2>Is Roblox safe for a seven-year-old?</h2><p>Start with the experience your child wants to play. Ask them to show you a whole round. Check the content, whether strangers can join and what happens between rounds. If you’re uncomfortable with those answers, it’s reasonable to wait.</p>
 <h2>How to check chat</h2><ol>
 <li>Check which account is signed in and whether the age is correct. <a href="https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview">Roblox’s parental controls guide</a> says children under nine need parental consent to enable Experience chat. Don’t assume chat is off just because of their age.</li>
-<li>From the linked parent account, open Settings, then Parental controls. Choose your child and look for Communication under Settings you manage. Check Experience chat and Direct chat separately. Check Quick Words too if you want to limit preset messages. Options can vary by region, age and account checks.</li>
+<li>From the linked parent account, open Settings, then Parental controls. Choose your child and look for Communication under Settings you manage. Check Experience chat and Direct chat separately. Check Gameplay coordination for preset phrases such as Quick Words if you want to limit preset messages. Options can vary by region, age and account checks.</li>
 <li>Look at console parties and other calls separately. Return to the child’s device and ask them to show you which options they can use.</li></ol>
 <h2>Is Roblox part of the social media ban?</h2><p>eSafety lists Roblox outside the Australian under-16 account rules. Families can set stricter limits. Ask, “If someone tells you to move to a private chat, who would you tell?”</p>
 <p><a href="https://www.esafety.gov.au/key-topics/esafety-guide/roblox">eSafety’s Roblox guide</a> · <a href="https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available">Roblox age settings</a> · <a href="https://www.esafety.gov.au/educators/social-media-age-restrictions">Australian account rules</a></p>
@@ -207,6 +218,7 @@ guide('a-message-from-ella','A Message from Ella: would they want us to post it?
 """)
 guide('school-photo-consent','Can I say no to school and daycare photos on social media?','Yes. You can tell the school or centre you don’t want your child in public posts. You can still ask for a private update about their day.',"""
 <p>At drop-off, a teacher takes a photo of the kids building a bridge. You’d love to see it. You might feel quite differently about the same picture appearing in an ad for next year’s enrolments.</p>
+<p><a class="cta" href="/photo-request/">Write a photo request for your school</a></p><p>Choose who may see photos, then copy the message. You can do this without entering your child’s details.</p>
 <p><a href="/photo-choices.pdf">Download the one-page photo choices sheet (A4 PDF)</a> to bring to enrolment or a parent meeting. The messages below are available as selectable text.</p>
 <h2>When someone asks on the spot</h2>
 <blockquote data-label="Copy a quick reply">Thanks for checking. Please keep my child out of photos and videos for social media. Can they stay in the activity while you take a picture of what they’ve made?</blockquote>
@@ -276,6 +288,14 @@ guide('app-security','What evidence is behind the school app’s security claims
 <p><strong>ClassDojo.</strong> Class Story and School Story reach different audiences. <a href="https://help.classdojo.com/hc/en-us/articles/203730319-Data-Deletion-and-Retention">ClassDojo’s deletion guide</a> says Story posts can remain after a parent closes an account. Ask the school to check both places and confirm which posts it removed.</p>
 <p><strong>Seesaw.</strong> Ask the teacher whether a journal post was also published to a class blog. Start with the school for a removal request, as described in <a href="https://seesaw.com/privacy-policy/service-privacy-policy/">Seesaw’s school privacy policy</a>. Ask separately about blog copies and backups.</p>
 <p>These are provider descriptions. We haven’t checked your service’s settings or traced any child’s data. <a href="/school-photo-consent/">Copy a private request to your school or centre</a>.</p>
+<h2 id="childcare">Four questions for the childcare director</h2>
+<p>Start with a sample post about the water table. Ask staff to use a picture of the toys and made-up names. A demonstration helps you see who would receive the update without opening another family’s records.</p>
+<ul>
+<li><strong>Kinderloop.</strong> “If we move rooms, who can still save a group photo?” <a href="https://kinderloop.com/features">Kinderloop lists several ways to tag a post</a>. Check the audience and download settings separately.</li>
+<li><strong>Kindyhub.</strong> “Which children and rooms are tagged, and who can keep a copy?” Ask staff to show the selected audience in <a href="https://kindyhub.com.au/">Kindyhub</a> and explain what happens to exported portfolios.</li>
+<li><strong>Educa.</strong> “When we leave, is the portfolio archived or deleted?” <a href="https://geteduca.com/terms-and-conditions/">Educa’s terms</a> distinguish portfolio archiving from retention by AI partners. Ask about both, especially if a parent has contributed stories from home.</li>
+<li><strong>Xap.</strong> “Could you show me who receives a group activity today?” The <a href="https://help.xap.rocks/en/article/overview-of-the-activities-module-1cdy4dg/">activity guide</a> describes different sharing options. Ask about current settings and whether any AI tool receives photos or text.</li>
+</ul><p>We haven’t independently verified the settings used at individual centres. <a href="/photo-request/">Prepare a photo request for your family</a>.</p>
 <h2>What a school or centre can ask any supplier</h2>
 <ol><li><strong>Access.</strong> Which staff and contractors can see child records? Is a second sign-in factor required? Who reviews access logs and removes former staff?</li>
 <li><strong>Suppliers and AI.</strong> List each company that handles photos, text, backups or support tickets, where it processes them and how families are told about changes. Which features can be turned off?</li>
@@ -290,7 +310,7 @@ sections=[
  ('Early learning and childcare in Australia',apps[:9]),
  ('Other early learning platforms, including overseas services',apps[9:16]),
  ('School journals, notices and photo management',apps[16:])]
-directory=""
+directory='<p><a href="/app-security/#childcare">Questions for families using Kinderloop, Kindyhub, Educa or Xap</a></p>'
 for title,rows in sections:
  directory+=f'<h2>{title}</h2><dl class="apps">'
  for name,use,question,url in sorted(rows,key=lambda row:row[0].lower()):
@@ -325,6 +345,13 @@ for heading, links in groups:
   library+=f'<a href="/{slug}/">{escape(label)}</a>'
  library+='</div>'
 (root/'index.html').write_text(version_assets(home.replace('{{header}}',header).replace('{{library}}',library)+footer))
+tool=(work/'B4/index.html').read_text()
+tool=tool.replace('<title>',f'<link rel="canonical" href="{base}photo-request/">\n<meta name="description" content="Prepare a private message to a school about how to use photos of your child. No names or account needed.">\n<title>')
+tool=tool.replace(' · Parent draft','').replace('Copy puts the message on your clipboard.', 'The starting choice is no photos. Both options decline video. Copy puts the message on your clipboard.')
+tool=tool.replace('</main>','<p><a href="/school-photo-consent/">Back to school photo choices and removal requests</a></p></main>')
+(root/'photo-request').mkdir(exist_ok=True)
+(root/'photo-request/index.html').write_text(tool)
+pages['photo-request']='Choose who sees school photos'
 sitemap='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}{p}</loc></url>' for p in ['',*[s+'/' for s in pages]])+'</urlset>'
 ElementTree.fromstring(sitemap)
 (root/'sitemap.xml').write_text(sitemap+'\n')

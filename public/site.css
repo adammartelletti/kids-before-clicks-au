@@ -172,3 +172,9 @@ header{padding:17px 0}
   .controls a,#close-player{font-size:13px}
   #close-player{padding:9px}
 }
+.short{display:flex;align-items:center;gap:26px;margin:30px 0}
+.short video{max-width:100%;height:auto;aspect-ratio:9/16;background:#11263c}
+.short h2{margin-top:0}
+.short div{min-width:0}
+@media(max-width:700px){.short{flex-direction:column;align-items:start}.short video{align-self:center}}
+@media print{.short video{display:none}}
