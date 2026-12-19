@@ -16,7 +16,7 @@
 
 - [x] C1 · [Live interaction review](work/C1/README.md) · [commit](https://github.com/adammartelletti/kids-before-clicks-au/commit/1e9b9bb). Both viewport sizes passed urgent number visibility, Ella frame placement and keyboard focus return. Manual copy fallback and reset worked. Roblox playback started and loaded 20 caption cues.
 - [ ] Check the long selected photo request on a physical phone, including access to the selection menu. Test screen reader announcements, Ella playback and the complete Roblox video with captions.
-- [ ] C2 · Review public evidence for Compass, SEQTA Engage, Sentral and Audiri.
+- [x] C2 · [Public evidence review](work/C2/README.md) · [published changes](https://github.com/adammartelletti/kids-before-clicks-au/commit/f3f5e71). Verified the three updated pages on the live domain. The historical Sentral PDF returned 404 on recheck, so the site uses the parent FAQ. School settings, saved copies and AI processing remain case-specific.
 - [ ] A5 · Confirm Search Console coverage and actual GA4 collection with authorised access. The first baseline predates the new photo request page.
 - [ ] A8 · Resolve governance and ownership questions before registration.
 
