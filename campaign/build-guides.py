@@ -31,7 +31,7 @@ def version_assets(html):
 pages={}
 def guide(slug,title,summary,body):
  pages[slug]=title
- tail=footer if slug not in ('contact','online-coercion','sit-with-them','online-grooming','scary-videos','parental-controls','principals','parents-and-citizens') else footer.split('<div id="measurement"')[0]+'</footer></html>'
+ tail=footer if slug not in ('contact','who-is-playing','first-minute','online-coercion','sit-with-them','online-grooming','scary-videos','parental-controls','principals','parents-and-citizens') else footer.split('<div id="measurement"')[0]+'</footer></html>'
  intro=escape(summary)
  if slug=='online-coercion':
   intro='<strong>In immediate danger in Australia, call <a href="tel:000">Triple Zero (000)</a>.</strong>'
@@ -222,6 +222,48 @@ guide('about','About Kids Before Clicks Australia','Kids Before Clicks began wit
 <h2>Privacy and support</h2><p>We don’t take incident reports. Please keep names, screenshots and identifying information out of public comments. <a href="/online-coercion/">Find official help for threats or exploitation</a>.</p>
 <p>Optional Google Analytics is off unless you choose to allow it on a supported page. The conversation activity and online coercion guide don’t load it. Our site is hosted by Netlify, which handles web requests. Playing Ella on our homepage connects to YouTube and shares your IP address and our site origin with the service.</p>
 """)
+guide('who-is-playing','“I’m playing with my friend.” Which friend?',
+      'You’ve heard the same two kids argue about where the front door goes all week. Tonight there’s a third voice in the game.',"""
+<p>Pull up a chair while the building is still going well.</p>
+<blockquote>“Show me what you’ve made. Who helped with the roof? How do you know each other?”</blockquote>
+<p>A friend might be a classmate, someone a cousin invited or a familiar screen name that turns up every Saturday. Give your child time to tell you the story.</p>
+<h2>Try a one-minute roll call</h2>
+<ol>
+<li><strong>Ask who can hear you.</strong> Let your child show you the player list. If there’s a separate call running on the console, check that list too.</li>
+<li><strong>Make “I don’t know” an easy answer.</strong> If neither of you knows the new voice, leave the call together. Help your child get back to the build with people you both know.</li>
+<li><strong>Practise leaving.</strong> Take turns saying “I’m going back to the group now.” Find the leave button together while everyone’s calm.</li>
+</ol>
+<p>If your child plays Roblox, <a href="/roblox-parental-controls/">check their chat settings together</a>. <a href="https://www.esafety.gov.au/key-topics/esafety-guide/roblox">eSafety’s Roblox guide</a> explains connections and chat options.</p>
+<h2>When to step in</h2>
+<p>An unfamiliar name alone tells you very little. If someone pushes for a private chat and asks your child to hide it from you, take that seriously. <a href="https://www.esafety.gov.au/parents/issues-and-advice/grooming-or-unwanted-contact">eSafety explains these warning signs</a>.</p>
+<p>Tell your child, “You can always come and get me, even if you already said yes.”</p>
+<p>In Australia, <a href="https://www.accce.gov.au/report">report suspected online grooming or inappropriate contact to the Australian Centre to Counter Child Exploitation</a>. In immediate danger, call <a href="tel:000">Triple Zero (000)</a>.</p>
+<p><a href="/first-minute/">“I already replied.” What to say in the first minute</a></p>
+<h2>Video source for adults only</h2>
+<p>A short exchange in the interview with Ryan Montgomery prompted this question. How much time do we give ourselves to find out who our children are talking to? The interview contains distressing material.</p>
+<p><a href="https://www.youtube.com/watch?v=qjz_07-DvE0&amp;t=7475s">Adults only — Shawn Ryan Show, episode 56 on YouTube (2:04:35)</a></p>
+""")
+
+guide('first-minute','“I already replied.” What to say in the first minute',
+      'You’re halfway through dinner when your child hands you the tablet. Someone has asked them to keep a chat secret. The first thing your child wants to know is whether they’re in trouble.',"""
+<p>Put the tablet down for a moment. Answer that question first.</p>
+<blockquote>“No, you’re not in trouble. I’m glad you came to me. We’ll work this out together.”</blockquote>
+<h2>Check they’re safe</h2>
+<p>Ask “Are you worried someone might come here or meet you?” If a child is in immediate danger in Australia, call <a href="tel:000">Triple Zero (000)</a>.</p>
+<h2>Let them tell you in their own words</h2>
+<p>If they say “I promised I wouldn’t tell”, try “You’re allowed to tell me something that worries you.” They don’t need to act it out or show you upsetting pictures.</p>
+<h2>Resist the urge to take over the chat</h2>
+<p>You might want to type a reply to find out who’s there. Stop replying. Don’t pose as your child or arrange a meeting. You can get help even if you only know part of the story.</p>
+<p><a href="https://www.accce.gov.au/report">Report suspected online grooming, inappropriate contact or sexual blackmail to the Australian Centre to Counter Child Exploitation</a>. Tell them what you already know.</p>
+<p>See <a href="/online-coercion/">what to do if someone threatens your child</a> or read <a href="https://www.esafety.gov.au/parents/issues-and-advice/grooming-or-unwanted-contact">eSafety’s advice on unwanted contact</a>.</p>
+<h2>Check in again</h2>
+<p>Before bed, give them another chance to talk without the tablet between you. “I’ve been thinking about what you told me. How are you feeling now?”</p>
+<p><a href="/who-is-playing/">“I’m playing with my friend.” How to ask which friend</a></p>
+<h2>Video source for adults only</h2>
+<p>In this excerpt with Ryan Montgomery, the interviewer asks for a chat-room demonstration. That exchange can’t establish who was behind an account or how often this happens. The clip contains distressing material.</p>
+<p><a href="https://www.youtube.com/watch?v=YJEvA7Plr78&amp;t=19s">Adults only — Shawn Ryan Clips on YouTube (0:19)</a></p>
+""")
+
 guide('online-grooming','Online grooming in games: when a gift comes with a secret','Your child says a player gave them a rare item and wants to chat somewhere else. Start by thanking them for telling you.',"""
 <p><strong>If your child is in immediate danger, call <a href="tel:000">000</a> in Australia.</strong> If someone is already threatening them, <a href="/online-coercion/">follow these steps now</a>.</p>
 <blockquote>“You can like playing with someone and still say no to them. You don’t owe them anything for a present. I’m glad you told me.”</blockquote>
@@ -427,11 +469,13 @@ guide('school-apps','Which app does your school or childcare centre use?',f'Find
 
 groups=[
  ('games','Games and chat',[
+  ('who-is-playing',pages['who-is-playing']),
   ('parental-controls','How do I set up parental controls?'),
   ('roblox-parental-controls','Who can talk to my child on Roblox?'),
   ('minecraft-fortnite','Who can join Minecraft or Fortnite?'),
   ('in-game-purchases','How did we end up paying for gems?')]),
  ('concerns','Something’s gone wrong',[
+  ('first-minute',pages['first-minute']),
   ('online-grooming','A player asked my child to keep a secret'),
   ('scary-videos','My child saw a frightening video'),
   ('online-coercion','Someone is threatening my child')]),

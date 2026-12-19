@@ -54,12 +54,24 @@ for slug in ('contact', 'online-grooming', 'scary-videos', 'photo-request', 'onl
              'parental-controls', 'principals', 'parents-and-citizens'):
     assert 'measurement.js' not in pages[base + slug + '/'].read_text(), slug
 
+for slug, video in [('who-is-playing', 'qjz_07-DvE0&t=7475s'), ('first-minute', 'YJEvA7Plr78&t=19s')]:
+    url = base + slug + '/'
+    html = pages[url].read_text()
+    assert 'measurement.js' not in html and '<iframe' not in html, slug
+    assert f'/{slug}/' in reports[base].links, slug
+    assert {'tel:000', 'https://www.accce.gov.au/report'} <= set(reports[url].links), slug
+    watch = 'https://www.youtube.com/watch?v=' + video
+    assert watch in reports[url].links, slug
+    assert f'href="{watch.replace("&", "&amp;")}">Adults only' in html, slug
+
 for source, targets in {
     '': ['/parental-controls/', '/contact/'],
     'contact/': ['/online-coercion/', 'tel:000'],
     'photo-request/': ['/storypark-privacy/#group-stories'],
     'school-photo-consent/': ['/storypark-privacy/#group-stories'],
     'storypark-privacy/': ['/photo-request/', '/school-photo-consent/#remove-photo'],
+    'first-minute/': ['/who-is-playing/', '/online-coercion/'],
+    'who-is-playing/': ['/first-minute/', '/roblox-parental-controls/'],
     'schools/': ['/principals/', '/parents-and-citizens/'],
     'principals/': ['/school-newsletters/#week-one', '/sit-with-them/'],
     'parents-and-citizens/': ['/principals/', '/sit-with-them.pdf'],
