@@ -50,7 +50,7 @@ for url, report in reports.items():
         assert dest.is_file(), (url, link)
         if target.fragment:
             assert target.fragment in reports[base.rstrip('/') + target.path].ids, (url, link)
-for slug in ('contact', 'online-grooming', 'scary-videos', 'photo-request', 'online-coercion', 'sit-with-them',
+for slug in ('contact', 'video-prizes', 'online-grooming', 'scary-videos', 'photo-request', 'online-coercion', 'sit-with-them',
              'parental-controls', 'principals', 'parents-and-citizens'):
     assert 'measurement.js' not in pages[base + slug + '/'].read_text(), slug
 
@@ -65,7 +65,10 @@ for slug, video in [('who-is-playing', 'qjz_07-DvE0&t=7475s'), ('first-minute', 
     assert f'href="{watch.replace("&", "&amp;")}">Adults only' in html, slug
 
 for source, targets in {
-    '': ['/parental-controls/', '/contact/'],
+    '': ['/parental-controls/', '/contact/', '/video-prizes/'],
+    'video-prizes/': ['/in-game-purchases/', '/youtube-shorts/', '/#guides', '/contact/'],
+    'in-game-purchases/': ['/video-prizes/'],
+    'youtube-shorts/': ['/video-prizes/'],
     'contact/': ['/online-coercion/', 'tel:000'],
     'photo-request/': ['/storypark-privacy/#group-stories'],
     'school-photo-consent/': ['/storypark-privacy/#group-stories'],

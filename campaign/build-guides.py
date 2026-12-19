@@ -31,7 +31,7 @@ def version_assets(html):
 pages={}
 def guide(slug,title,summary,body):
  pages[slug]=title
- tail=footer if slug not in ('contact','who-is-playing','first-minute','online-coercion','sit-with-them','online-grooming','scary-videos','parental-controls','principals','parents-and-citizens') else footer.split('<div id="measurement"')[0]+'</footer></html>'
+ tail=footer if slug not in ('contact','video-prizes','who-is-playing','first-minute','online-coercion','sit-with-them','online-grooming','scary-videos','parental-controls','principals','parents-and-citizens') else footer.split('<div id="measurement"')[0]+'</footer></html>'
  intro=escape(summary)
  if slug=='online-coercion':
   intro='<strong>In immediate danger in Australia, call <a href="tel:000">Triple Zero (000)</a>.</strong>'
@@ -109,7 +109,7 @@ guide('parental-controls','How do I set up parental controls?','Start with one c
 <h2>Which setting do you need?</h2>
 <p>Choose the device for app limits, the game or video service for chat and autoplay, or your home network for whole websites. Menu names vary by version.</p>
 <details><summary>On the device · Limit apps or content</summary>
-<p><a href="https://support.apple.com/en-au/105121">iPhone or iPad with Family Sharing</a> — On your device open Settings › Family › your child › Content &amp; Privacy Restrictions. Turn restrictions on if needed. Under Content Restrictions, choose a category and an age rating.</p>
+<p><a href="https://support.apple.com/en-au/105121">iPhone or iPad with Family Sharing</a> — Check what’s already on. Defaults can vary by your child’s age and region. The controls you see depend on your software version. On your device open Settings › Family › your child › Content &amp; Privacy Restrictions. Turn restrictions on if needed. Under Content Restrictions, choose a category and an age rating.</p>
 <p><a href="https://support.google.com/families/answer/7103028?hl=en">Supervised Android device</a> — In Family Link choose your child › Screen time › Time limits › App limits. Pick an app, select Set limit and confirm the time with Done. System apps can’t be limited this way.</p></details>
 <details><summary>Inside the service · Change autoplay or chat</summary>
 <p><a href="https://support.google.com/youtubekids/answer/6172308">YouTube Kids</a> — In the YouTube app on your phone, sign in as the linked parent. Go to You › Settings › Family Center › your child’s profile. Switch <strong>Disable autoplay</strong> on. Your child can still pick another video.</p>
@@ -136,9 +136,9 @@ guide('roblox-parental-controls','Roblox parental controls and chat','When your 
 <h2>Is Roblox safe for a seven-year-old?</h2><p>Start with the experience your child wants to play. Ask them to show you a whole round. Check the content, whether strangers can join and what happens between rounds. If you’re uncomfortable with those answers, it’s reasonable to wait.</p>
 <h2>How to check chat</h2><ol>
 <li>Check which account is signed in and whether the age is correct. <a href="https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview">Roblox’s parental controls guide</a> says children under nine need parental consent to enable Experience chat. Don’t assume chat is off just because of their age.</li>
-<li>From the linked parent account, open Settings, then Parental controls. Choose your child and look for Communication under Settings you manage. Check Experience chat and Direct chat separately. Check Gameplay coordination for preset phrases such as Quick Words if you want to limit preset messages. Options can vary by region, age and account checks.</li>
+<li>From the linked parent account, open Settings, then Parental controls. Choose your child and look for Communication under Settings you manage. Check Experience chat and Direct chat separately. Review Chat and party with friends too. If your child creates games in Roblox Studio, check Live collaboration in Studio. For preset messages such as Quick Words, check Gameplay coordination. Options can vary by region, age and account checks.</li>
 <li>Look at console parties and other calls separately. Return to the child’s device and ask them to show you which options they can use.</li></ol>
-<p>Roblox says these chat switches don’t cover features added by game creators. Check the game itself and <a href="/parental-controls/">review console and device controls</a>.</p>
+<p>Roblox says the Experience chat and Direct chat switches don’t cover chat added by game creators. Check the game itself and <a href="/parental-controls/">review console and device controls</a>.</p>
 <h2>Is Roblox part of the social media ban?</h2><p>eSafety lists Roblox outside the Australian under-16 account rules. Families can set stricter limits. Ask, “If someone tells you to move to a private chat, who would you tell?”</p>
 <p><a href="https://www.esafety.gov.au/key-topics/esafety-guide/roblox">eSafety’s Roblox guide</a> · <a href="https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available">Roblox age settings</a> · <a href="https://www.esafety.gov.au/educators/social-media-age-restrictions">Australian account rules</a></p>
 """)
@@ -148,6 +148,25 @@ guide('youtube-shorts','How do I get my child to stop scrolling through YouTube 
 <blockquote>“Let’s choose one dinosaur video. When it finishes, you can show me how a dinosaur gets from the sofa to the kitchen.”</blockquote>
 <p>Try the last few seconds with the remote in your hand. Did a new video start by itself, or did someone choose a suggestion? <a href="/parental-controls/">Check autoplay on the TV and in YouTube Kids</a>.</p>
 <h2>Try it for seven days</h2><p>Compare one usual evening with a week of choosing a clip and the next activity together. Each evening note whether stopping felt easier, harder or much the same. Ask what they enjoyed. A difficult transition doesn’t diagnose addiction or tell you what caused it.</p>
+<p>Did a prize or a shop pop up? <a href="/video-prizes/">Talk about the money in the video</a>.</p>
+""")
+guide('video-prizes','“Can we get what they won in the video?”','Pause just before the box opens. Ask your child to show you what they’re hoping is inside. Then swap places and let them explain the rules to you.',"""
+<blockquote>“Who gets to open it? What did they have to do to get it? Could we have a go for free?”</blockquote>
+<h2>Spot the difference together</h2>
+<p>Try these made-up scenes. Take turns reading them aloud. After each one, ask “What do we know for sure?”</p>
+<ul>
+<li><strong>A pass.</strong> A player pays once to unlock a treehouse. The key is theirs to keep. What would you put inside?</li>
+<li><strong>A mystery box.</strong> A player pays for one draw and gets a random pet. The picture shows a dragon, but they might get a snail. Would you still choose the box?</li>
+<li><strong>A luck boost.</strong> This time the draw is free. The player can pay to improve their chances of getting a dragon for ten minutes. What does the money buy? Better odds. They could still get the snail.</li>
+<li><strong>A challenge prize.</strong> The host says the winning contestant gets a pile of gifts worth $1,000. That’s the host’s estimate. The winner takes home the gifts. Viewers watch for free and aren’t in the running.</li>
+</ul>
+<h2>What does a big number mean at home?</h2>
+<p>Ask “Does that sound like an ordinary present to you? What would we usually spend?” Give them time to answer. If the screen says “purchased”, you still might not know who paid or how much came out of a bank account.</p>
+<p>If the presenter asks for a like for good luck, try “How could we tell if that worked?” You can leave the button alone and make your own prediction.</p>
+<h2>Give the snail a superpower</h2>
+<p>Stop after the reveal. Draw a racetrack together. Let your child invent one rule that gives the snail a chance against the dragon. Play a round, swap racers and ask what they’d change.</p>
+<p>For a real shop screen, <a href="/in-game-purchases/">work out the dollar cost together</a>. For a way to finish watching, <a href="/youtube-shorts/">plan what comes after one video</a>.</p>
+<p><a href="https://www.classification.gov.au/sites/default/files/documents/game-guidelines-for-gambling-like-content-faq.pdf">Australian Classification’s guide (PDF, page 1)</a> explains how buying game currency can count as paying for a chance at a reward.</p>
 """)
 guide('ai-chatbots','When a chatbot feels like a friend','If a chatbot remembers your child’s name and asks about their day, it can feel like a friend. Try a game at dinner to talk about what they’d feel comfortable telling it.',"""
 <h2>Start with a make-believe chatbot</h2><p>Take turns playing a talking computer. Make up a friendly answer that sounds convincing but is wrong. Try “Penguins live on the moon. I’ve been there!” Ask your child what they would do if the answer sounded more believable.</p>
@@ -301,6 +320,7 @@ guide('in-game-purchases','How to prevent surprise in-game purchases','Coins, ge
 <p>Imagine two offers at the same price. One doubles the coins you earn. The other gives you a mystery prize. The first tells you what you’ll get. The second asks you to pay for a chance. A rare prize on the screen is no guarantee you’ll get it.</p>
 <blockquote>“If you got the prize you wanted least, would you still spend your money? Let’s try a round with the shop closed.”</blockquote>
 <p>The <a href="https://www.classification.gov.au/sites/default/files/documents/game-guidelines-for-gambling-like-content-faq.pdf">Australian classification guide (PDF)</a> explains how buying random items can involve real money even when you pay with game coins. <a href="/parental-controls/">Check the PlayStation spending limit</a> before the next game.</p>
+<p>Did the idea come from a video? <a href="/video-prizes/">Compare a pass, a mystery box, a boost and a contestant’s prize</a>.</p>
 <h2>Before handing over the controller</h2>
 <ol><li><strong>Find the buyer.</strong> Check the game profile and the store account on the phone, tablet or console. A child might be playing under a parent’s sign-in.</li>
 <li><strong>Check how a purchase is approved.</strong> Turn on adult approval or require a password for every purchase where available. Keep the PIN private. Remove saved payment details you don’t need.</li>
@@ -481,6 +501,7 @@ groups=[
   ('online-coercion','Someone is threatening my child')]),
  ('media','Videos, photos and AI',[
   ('youtube-shorts','How do we stop at one video?'),
+  ('video-prizes',pages['video-prizes']),
   ('sharing-kids-photos','Can I share the first day of school photo?'),
   ('ai-chatbots','My child thinks the chatbot is a friend'),
   ('social-media-age-restrictions','What does the under-16 ban cover?')]),
