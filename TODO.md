@@ -2,15 +2,22 @@
 
 19 December 2026 · [Brief](BRIEF.md) · [Working agreement](AGENTS.md)
 
-**First wave delivered** — Eight reports and supporting resources are now in this repository. Check marks below mean the assignment was delivered. Recommendations still need editorial review before website publication.
+## Published release · 19 December 2026
 
-## Next editorial decisions
+[Website revision](https://github.com/adammartelletti/kids-before-clicks-au/commit/740c33d) · [Live site](https://kidsbeforeclicks.au/) · 22 pages. All 43 checked production URLs matched the build, including cache-versioned assets. The MP4 returned a partial response for a range request and captions served as text/vtt. This verifies file delivery. The independent interaction review is tracked below.
 
-- [ ] A7 and A3 first. Replace the broken police link, check reporting guidance, bring emergency help into the first mobile screen and retest player focus.
-- [ ] A6. Hold the Roblox recording and correct under-nine chat wording against the latest Australian options before publication.
-- [ ] A1, A4 and A2. Review supplier findings and the printable family sheet. Keep the [provider evidence request](campaign/provider-evidence-request.md) unsent.
-- [ ] A5. Confirm Search Console coverage and actual GA4 collection with authorised access.
-- [ ] A8. Resolve governance and ownership questions before registration.
+- [x] A3/A7. Updated the [urgent guide](https://kidsbeforeclicks.au/online-coercion/), police link, keyboard focus and manual copy fallback.
+- [x] B1/A2. [Tagged A4 handout](https://kidsbeforeclicks.au/photo-choices.pdf) and staff exercise. [Source](work/B1/README.md) · [commit](https://github.com/adammartelletti/kids-before-clicks-au/commit/86968e1).
+- [x] B2/A6. [Corrected Roblox guide and silent video](https://kidsbeforeclicks.au/roblox-parental-controls/) with captions and transcript. [Source](work/B2/README.md) · [commit](https://github.com/adammartelletti/kids-before-clicks-au/commit/fb08754). Keep the earlier recording on hold.
+- [x] B3/A1/A4. Updated [Storypark](https://kidsbeforeclicks.au/storypark-privacy/) and [supplier questions](https://kidsbeforeclicks.au/app-security/#childcare). [Source](work/B3/README.md) · [commit](https://github.com/adammartelletti/kids-before-clicks-au/commit/48e49a0). Unconfirmed claims remain outside the site.
+- [x] B4. [Photo request tool](https://kidsbeforeclicks.au/photo-request/) with no analytics, names or submission. [Source](work/B4/README.md) · [commit](https://github.com/adammartelletti/kids-before-clicks-au/commit/271091f). All 16 options tested locally with the generated page.
+
+## Assigned follow-ups
+
+- [ ] C1 · Verify mobile urgent help, keyboard use, copy fallback, video playback and the new tool on production.
+- [ ] C2 · Review public evidence for Compass, SEQTA Engage, Sentral and Audiri.
+- [ ] A5 · Confirm Search Console coverage and actual GA4 collection with authorised access. The first baseline predates the new photo request page.
+- [ ] A8 · Resolve governance and ownership questions before registration.
 
 ## Delivered work
 - [x] **A1 · Storypark evidence review** — [Report](work/A1/README.md) · [Commit 0a0b50b](https://github.com/adammartelletti/kids-before-clicks-au/commit/0a0b50b7e634367617ed7274319ecfeaedced8e9). Check the [published article](https://kidsbeforeclicks.au/storypark-privacy/) line by line against current documentation. Separate photos from text, model training from retention, and a Type I claim from a dated audit report. Deliver a source table, corrections and five questions a director can answer. Flag anything that requires private evidence.
