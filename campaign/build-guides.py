@@ -227,9 +227,10 @@ guide('school-photo-consent','Can I say no to school and daycare photos on socia
 <blockquote data-label="Copy private updates request">We’re happy to receive photos privately through our family account. Please don’t include our child in group posts to other families, public newsletters, websites, social media or promotional material. If the app can’t limit who sees a photo, a written update is fine. Could you confirm how you’ve recorded this and how relief staff and visiting photographers will know?</blockquote>
 <h2>If you would prefer no photos at all</h2>
 <blockquote data-label="Copy no photos request">Please don’t take or upload photos or videos of our child. We’d prefer written updates. If there’s a record you believe you have to make, could you explain why, who can see it and how long you need to keep it? Please let us know how our child can take part without being photographed.</blockquote>
-<h2>If a photo is already online</h2>
+<h2 id="remove-photo">If a photo is already online</h2>
 <p>Contact the director or principal privately. Give the date and link rather than reposting the photo. If there’s a safety issue, call the office directly and ask for urgent removal.</p>
-<blockquote data-label="Copy removal request">Could you please remove the post showing my child, check where else it was shared and confirm what you’ve taken down? Please update our photo preferences before the next event and let me know who I can speak to about any copies that remain.</blockquote>
+<blockquote data-label="Copy removal request">Could you please take down the photo or replace it with one without my child? Please check the caption, tags, attachments and newsletter too. Which groups received it? Could you confirm what you’ve removed, what can still be opened and when you’ll update me? Please record our preferences before the next event.</blockquote>
+<p>If someone has saved a copy, editing the post won’t remove that file. Ask the school to contact recipients privately and request deletion. <a href="/app-security/#school-portals">See what to check in your school portal</a>.</p>
 <p>Keep a copy of the reply. If the issue continues, ask for the service’s privacy complaints process. The <a href="https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/children-and-young-people">Australian privacy regulator explains</a> why the rules can differ between private services and government schools. These messages are requests you can adapt to your situation.</p>
 <p><a href="/school-apps/">Find your family’s app</a> · <a href="/teachers-photo-check/">Share the staff checklist</a></p>
 <script defer src="/activities.js"></script>
@@ -296,6 +297,17 @@ guide('app-security','What evidence is behind the school app’s security claims
 <li><strong>Educa.</strong> “When we leave, is the portfolio archived or deleted?” <a href="https://geteduca.com/terms-and-conditions/">Educa’s terms</a> distinguish portfolio archiving from retention by AI partners. Ask about both, especially if a parent has contributed stories from home.</li>
 <li><strong>Xap.</strong> “Could you show me who receives a group activity today?” The <a href="https://help.xap.rocks/en/article/overview-of-the-activities-module-1cdy4dg/">activity guide</a> describes different sharing options. Ask about current settings and whether any AI tool receives photos or text.</li>
 </ul><p>We haven’t independently verified the settings used at individual centres. <a href="/photo-request/">Prepare a photo request for your family</a>.</p>
+<h2 id="school-portals">Who else got the sports day photo?</h2>
+<p>Your child is in the background. Removing their name from a post won’t change the picture. Give the school office the date and title privately and ask staff to pause sharing while they check.</p>
+<ul>
+<li><strong>Compass.</strong> <a href="https://www.compass.education/post/updates-to-feed/">Quick Observations</a> can involve several tagged students. Ask which families saw the post and whether the photo also went into a news attachment.</li>
+<li><strong>SEQTA Engage.</strong> <a href="https://seqta.help.tes.com/support/solutions/articles/75000141652-creating-and-managing-notices-and-notice-labels">SEQTA’s notice settings</a> can include both guardians in Engage and students in Learn. Ask staff to check where the notice appeared and whether a separate link still opens the file.</li>
+<li><strong>Audiri.</strong> <a href="https://audiri.com.au/features/">Audiri lists public, private and closed groups</a>. Ask which group received the gallery, who can join it and whether earlier posts are visible to new members.</li>
+<li><strong>Sentral for Parents.</strong> Ask who received the Newsfeed item and whether recipients could save it. <a href="https://www.sentral.com.au/parents">Sentral directs account questions to the school administrator</a>. Ask them to check existing account links as well as access keys.</li>
+</ul>
+<p><strong>If your household has changed</strong>, agree on a safe way for the school to reply before discussing details. Ask a trusted staff member to check which adults should have access, which accounts and groups are linked now, and when changes take effect. Changing your own phone settings won’t tell you what someone else can see.</p>
+<p>If staff used AI to draft the notice, ask what they provided to the tool. A general prompt, a child’s name and a photo are different inputs. These guides can’t tell us which tool a particular school used or who received a specific post.</p>
+<p><a href="/school-photo-consent/#remove-photo">Copy a private removal request</a></p>
 <h2>What a school or centre can ask any supplier</h2>
 <ol><li><strong>Access.</strong> Which staff and contractors can see child records? Is a second sign-in factor required? Who reviews access logs and removes former staff?</li>
 <li><strong>Suppliers and AI.</strong> List each company that handles photos, text, backups or support tickets, where it processes them and how families are told about changes. Which features can be turned off?</li>
@@ -310,7 +322,7 @@ sections=[
  ('Early learning and childcare in Australia',apps[:9]),
  ('Other early learning platforms, including overseas services',apps[9:16]),
  ('School journals, notices and photo management',apps[16:])]
-directory='<p><a href="/app-security/#childcare">Questions for families using Kinderloop, Kindyhub, Educa or Xap</a></p>'
+directory='<p><a href="/app-security/#school-portals">Check a sports day photo in Compass, SEQTA, Audiri or Sentral</a></p><p><a href="/app-security/#childcare">Questions for families using Kinderloop, Kindyhub, Educa or Xap</a></p>'
 for title,rows in sections:
  directory+=f'<h2>{title}</h2><dl class="apps">'
  for name,use,question,url in sorted(rows,key=lambda row:row[0].lower()):
