@@ -14,7 +14,8 @@
 
 ## Assigned follow-ups
 
-- [ ] C1 · Verify mobile urgent help, keyboard use, copy fallback, video playback and the new tool on production.
+- [x] C1 · [Live interaction review](work/C1/README.md) · [commit](https://github.com/adammartelletti/kids-before-clicks-au/commit/1e9b9bb). Both viewport sizes passed urgent number visibility, Ella frame placement and keyboard focus return. Manual copy fallback and reset worked. Roblox playback started and loaded 20 caption cues.
+- [ ] Check the long selected photo request on a physical phone, including access to the selection menu. Test screen reader announcements, Ella playback and the complete Roblox video with captions.
 - [ ] C2 · Review public evidence for Compass, SEQTA Engage, Sentral and Audiri.
 - [ ] A5 · Confirm Search Console coverage and actual GA4 collection with authorised access. The first baseline predates the new photo request page.
 - [ ] A8 · Resolve governance and ownership questions before registration.
