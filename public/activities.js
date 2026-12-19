@@ -16,7 +16,7 @@ if (activity) {
     boxes[0].focus();
   });
   showProgress();
-} else if (navigator.clipboard) {
+} else {
   document.querySelectorAll('blockquote').forEach((item, index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -24,14 +24,30 @@ if (activity) {
       ? 'Copy note for parents' : 'Copy week ' + (index + 1) + ' text');
     button.textContent = label;
     button.setAttribute('aria-live', 'polite');
+    let manual;
+    let timer;
     button.addEventListener('click', async () => {
+      clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(item.innerText);
         button.textContent = 'Copied';
       } catch {
-        button.textContent = 'Select and copy the text above';
+        if (!manual) {
+          manual = document.createElement('textarea');
+          manual.readOnly = true;
+          manual.rows = 5;
+          manual.setAttribute('aria-label', label + ' manually');
+          button.after(manual);
+        }
+        manual.value = item.innerText;
+        manual.focus();
+        manual.select();
+        button.textContent = 'Copy blocked. Use your device’s Copy command.';
+        return;
       }
-      setTimeout(() => { button.textContent = label; }, 3500);
+      manual?.remove();
+      manual = null;
+      timer = setTimeout(() => { button.textContent = label; }, 3500);
     });
     item.after(button);
   });

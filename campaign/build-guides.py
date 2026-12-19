@@ -19,6 +19,9 @@ pages={}
 def guide(slug,title,summary,body):
  pages[slug]=title
  tail=footer if slug not in ('online-coercion','sit-with-them','online-grooming','scary-videos') else footer.split('<div id="measurement"')[0]+'</footer></html>'
+ intro=escape(summary)
+ if slug=='online-coercion':
+  intro='<strong>In immediate danger in Australia, call <a href="tel:000">Triple Zero (000)</a>.</strong>'
  p=root/slug
  p.mkdir(exist_ok=True)
  (p/'index.html').write_text(version_assets(f'''<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -27,22 +30,23 @@ def guide(slug,title,summary,body):
 <meta property="og:title" content="{escape(title)}"><meta property="og:image" content="{base}icon.png">
 <link rel="stylesheet" href="/site.css">
 {header}
-<main class="article"><h1>{escape(title)}</h1><p>{escape(summary)}</p>{body}<hr><p><a href="/#guides">All family guides</a> · <a href="/sit-with-them.pdf">Printable family guide</a></p></main>{tail}'''))
-guide('online-coercion','When someone online is threatening your child','For parents and carers in Australia. This guide discusses coercion, sexual exploitation and self-harm without graphic detail.',"""
-<p><strong>Immediate danger or urgent risk of harm? Stay with your child and call <a href="tel:000">000</a>.</strong></p>
+<main class="article"><h1>{escape(title)}</h1><p>{intro}</p>{body}<hr><p><a href="/#guides">All family guides</a> · <a href="/sit-with-them.pdf">Printable family guide</a></p></main>{tail}'''))
+guide('online-coercion','Is someone threatening your child?','In immediate danger in Australia, call Triple Zero (000).',"""
+<p>Stay with your child if it’s safe. If they might hurt themselves or someone else right now, call <a href="tel:000">000</a>. Don’t wait for screenshots or a completed form.</p>
+<p>This guide for adults discusses threats, sexual exploitation and self-harm.</p>
 <h2>“They’ll tell everyone if I stop.”</h2>
 <p>Put down what you’re doing. Take a breath. A child may be more worried about your reaction than the person threatening them.</p>
 <blockquote>“I’m glad you told me. I believe you. This isn’t your fault. You’re not in trouble. Are you safe right now?”</blockquote>
 <p>Listen without asking them to show you images or repeat the whole story. Explain who you need to involve to help keep them safe.</p>
 <h2>What to do now</h2><ol>
-<li>Stop replies. Don’t pay, send more material or confront the person. Stay nearby while you get help.</li>
-<li>If safe, note usernames, the service, links, dates and times. Don’t screenshot, download or share sexual images of a child or other illegal content. <a href="https://www.esafety.gov.au/report/how-to-collect-evidence">Read eSafety’s evidence advice</a>.</li>
-<li>Report the account through the platform and block it. <a href="https://www.accce.gov.au/report">Report suspected online child sexual exploitation to the Australian Centre to Counter Child Exploitation</a>. Contact local police for threats or coercion. Don’t wait for a platform response to seek help.</li>
-<li>Check back in later today. Ask who else they’d like beside them. Children and young people aged 5–25 can call <a href="tel:1800551800">Kids Helpline on 1800 55 1800</a>.</li></ol>
-<h2>What is 764?</h2><p>Australian police identify 764 as one group involved in sadistic online exploitation. Someone may build trust, then use fear or blackmail to pressure a young person into sexual acts, self-harm or harming others. You don’t need a group name to act on a threat.</p>
+<li><strong>Stop replying.</strong> Don’t pay, send anything else or confront the person. Let your child know you’ll work this out together.</li>
+<li><strong>Get help even if you have no evidence.</strong> Contact local police about threats or coercion. If someone online is grooming or blackmailing your child, demanding sexual material or pressuring them to hurt themselves or others, <a href="https://www.accce.gov.au/report">report it to the Australian Centre to Counter Child Exploitation (ACCCE)</a>.</li>
+<li><strong>If safe, note the app, usernames, links and times before blocking.</strong> Keep the account. Never screenshot, download or forward nude or sexual images of children or other illegal material. <a href="https://www.esafety.gov.au/report/how-to-collect-evidence">Check eSafety’s evidence advice</a>. Report and block the account in the app. If you came across child sexual abuse material, <a href="https://www.esafety.gov.au/report/forms">report its location to eSafety</a>. Don’t go looking for it again.</li>
+<li><strong>Check back today.</strong> Ask who else they’d like beside them. Children and young people aged 5–25 can call <a href="tel:1800551800">Kids Helpline on 1800 55 1800</a>.</li></ol>
+<h2>What can pressure online look like?</h2><p>Someone may earn a child’s trust and then threaten them to make them do things they don’t want to do. You don’t need to recognise a group or know the person’s identity to ask for help.</p>
 <p>Look for demands that escalate, pressure to keep conversations secret or fear of missing a message. Withdrawal and changes in sleep can have many causes. On their own they don’t establish abuse.</p>
 <p>Try asking, “What happens if you don’t reply?” Give them time. If they don’t want to talk yet, arrange a time to check back and offer another trusted adult.</p>
-<p><a href="https://www.accce.gov.au/sites/default/files/2025-07/Sadistic%20Online%20Exploitation%20Factsheet_AFP-JPC3-ACCCE_Jul2025.pdf">Australian police briefing for adults (PDF)</a></p>
+<p><a href="https://www.accce.gov.au/help-support/sadistic-online-exploitation">ACCCE guidance for adults on sadistic online exploitation</a> discusses abuse and self-harm.</p>
 """)
 guide('schools','Online safety at primary school','A ten-minute staff briefing for principals, teachers and P&Cs. Use a fictional scenario and keep individual concerns out of group discussion.',"""
 <p><a href="/school-newsletters/">Copy a family newsletter item</a> · <a href="/sit-with-them.pdf">Print the family handout</a></p>
@@ -59,7 +63,10 @@ guide('schools','Online safety at primary school','A ten-minute staff briefing f
 """)
 guide('roblox-parental-controls','Roblox parental controls and chat','When your child asks for Roblox, ask them to show you the particular game they have in mind. Who else is in it? Can they talk to each other?',"""
 <h2>Is Roblox safe for a seven-year-old?</h2><p>Start with the experience your child wants to play. Ask them to show you a whole round. Check the content, whether strangers can join and what happens between rounds. If you’re uncomfortable with those answers, it’s reasonable to wait.</p>
-<h2>How to check chat</h2><ol><li>Check that the child is using their own account with the correct age. Roblox says chat is disabled for under-nines. If you see chat, stop and check the profile and any separate call.</li><li>From a linked parent account, open parental controls and select the child. Review the available communication permissions and restrict chat where offered. Options depend on age.</li><li>Check console parties and other calling apps separately. Return to the child’s device and check what they can actually open.</li></ol>
+<h2>How to check chat</h2><ol>
+<li>Check which account is signed in and whether the age is correct. <a href="https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview">Roblox’s parental controls guide</a> says children under nine need parental consent to enable Experience chat. Don’t assume chat is off just because of their age.</li>
+<li>From the linked parent account, open Settings, then Parental controls. Choose your child and look for Communication under Settings you manage. Check Experience chat and Direct chat separately. Check Quick Words too if you want to limit preset messages. Options can vary by region, age and account checks.</li>
+<li>Look at console parties and other calls separately. Return to the child’s device and ask them to show you which options they can use.</li></ol>
 <h2>Is Roblox part of the social media ban?</h2><p>eSafety lists Roblox outside the Australian under-16 account rules. Families can set stricter limits. Ask, “If someone tells you to move to a private chat, who would you tell?”</p>
 <p><a href="https://www.esafety.gov.au/key-topics/esafety-guide/roblox">eSafety’s Roblox guide</a> · <a href="https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available">Roblox age settings</a> · <a href="https://www.esafety.gov.au/educators/social-media-age-restrictions">Australian account rules</a></p>
 """)
@@ -200,6 +207,7 @@ guide('a-message-from-ella','A Message from Ella: would they want us to post it?
 """)
 guide('school-photo-consent','Can I say no to school and daycare photos on social media?','Yes. You can tell the school or centre you don’t want your child in public posts. You can still ask for a private update about their day.',"""
 <p>At drop-off, a teacher takes a photo of the kids building a bridge. You’d love to see it. You might feel quite differently about the same picture appearing in an ad for next year’s enrolments.</p>
+<p><a href="/photo-choices.pdf">Download the one-page photo choices sheet (A4 PDF)</a> to bring to enrolment or a parent meeting. The messages below are available as selectable text.</p>
 <h2>When someone asks on the spot</h2>
 <blockquote data-label="Copy a quick reply">Thanks for checking. Please keep my child out of photos and videos for social media. Can they stay in the activity while you take a picture of what they’ve made?</blockquote>
 <h2>If the form only has one tick box</h2>
@@ -215,9 +223,14 @@ guide('school-photo-consent','Can I say no to school and daycare photos on socia
 <script defer src="/activities.js"></script>
 """)
 guide('teachers-photo-check','Before you post the class photo','A family said yes to a learning update. Would they expect that same photo to appear in the school’s open day campaign?',"""
-<h2>Try this at the next staff meeting</h2>
-<p>Three children finish building a bridge. One family accepts private updates only. Another has asked for no photos. The third is happy for the school to post publicly. A visiting photographer arrives. Who checks the instructions before the camera comes out?</p>
-<p>One way to keep everyone involved is to leave the children building. Later, photograph the bridge on its own, check the background for names and explain how the children solved the problem of the middle falling down.</p>
+<h2>Ten minutes with staff</h2>
+<p><strong>First two minutes.</strong> Three children build a bridge that finally holds a toy truck. A visitor wants a photo for the open day flyer. One family accepts private updates only, another wants no photos and the third permits public posts. A relief educator suggests cropping the photo afterwards. What would you say?</p>
+<p><strong>Minutes 2–5.</strong> Try “Please leave the camera down. Let’s keep everyone building.” Cropping later would still mean taking a photo. Decide who checks each permission and briefs the visitor privately.</p>
+<p><strong>Minutes 5–8.</strong> Write an update together. “The bridge sagged, so the children added a support in the middle. The truck made it across.” If permitted, photograph the empty bridge afterwards. Check reflections and names.</p>
+<p><strong>Last two minutes.</strong> Suppose the photo has already gone out. Who can restrict access, notify the director or principal, check other copies and follow up privately with the family? Agree who will update the next shift. Avoid promising that every copy can be recovered.</p>
+<p><a href="/photo-choices.pdf">Print the family photo choices sheet (PDF)</a></p>
+<h2>Which rules apply in WA?</h2>
+<p>For a WA public school, check the <a href="https://www.education.wa.edu.au/web/policies/-/students-online-in-public-schools-procedures">Department’s publication procedures</a> and your school’s current form. For early learning, check the <a href="https://www.wa.gov.au/organisation/department-of-communities/education-and-care-regulatory-unit-latest-updates-and-changes-legislation">WA regulator’s device guidance</a> and ask the director about approved devices and purposes before arranging a visitor. A family’s permission alone doesn’t settle those questions.</p>
 <h2>Before taking the photo</h2><ul>
 <li>Agree who will check the current permission record, including for visitors and relief staff. Keep family restrictions private.</li>
 <li>Ask the child as well. If they turn away or say no, put the camera down. Use the service’s approved equipment and follow its policy.</li>
@@ -231,16 +244,17 @@ guide('teachers-photo-check','Before you post the class photo','A family said ye
 """)
 guide('storypark-privacy','Who can see my child’s photos on Storypark?','A private app can still have a wider audience than you expect. Ask the educator to talk you through a group story using an example with no real children’s details.',"""
 <h2>Who else gets the story?</h2>
-<p>Imagine two children build a tower together. Both are added to one story. <a href="https://help.storypark.com/en/articles/1615697-educators-help-with-the-basics">Storypark’s educator guide</a> says people invited to the children’s profiles can see their shared story. That could include a relative invited by the other family. Ask which profiles and permissions apply before a photo is shared.</p>
+<p>Imagine two children build a tower together. Both are added to one story. <a href="https://help.storypark.com/en/articles/1615697-educators-help-with-the-basics">Storypark’s educator guide</a> says people invited to the children’s profiles can see their shared story. That could include a relative or specialist invited by the other family. Ask which profiles and permissions apply before a photo is shared.</p>
 <p>A child can also appear in the background without being tagged. Checking the list of names won’t catch that. <a href="https://help.storypark.com/en/articles/56240-what-can-different-people-see-on-storypark">Storypark describes how names appear to different viewers</a>. Hiding a surname still leaves a face visible.</p>
 <h2>Does Storypark Assist send photos to AI companies?</h2>
 <p><strong>What Storypark says.</strong> Its <a href="https://help.storypark.com/en/articles/10114616-storypark-assist-fact-sheet">Assist fact sheet</a> says the features described exclude images, video and PDFs. Writing tools process selected text. Some drafting and summary functions can include a child’s first name, age, gender and earlier notes chosen by staff. Think about what a paragraph about your child’s day might reveal even without a photo.</p>
 <p>The sheet names OpenAI and Anthropic for language models, Tiptap for editing infrastructure and PromptLayer for managing AI requests. Their roles differ. The list alone doesn’t show which companies handled a particular entry.</p>
 <h2>Does “no training” mean “deleted immediately”?</h2>
 <p>No. Storypark says its partners don’t train models on customer data. The same sheet allows for partner retention of up to 30 days for abuse prevention, with a legal exception. Ask which tools are switched on at your service, what staff can include and what is retained for each one.</p>
+<p>The <a href="https://www.storypark.com/au/terms-and-conditions#storypark-ai-terms">Assist retention terms</a> concern copies handled by AI providers. They don’t tell you when the centre’s learning records disappear. Storypark’s <a href="https://www.storypark.com/au/privacy-policy">privacy policy</a> describes circumstances in which others may still have access after an account closes.</p>
 <h2>What evidence is available?</h2>
 <p><a href="https://www.storypark.com/uses/technical">Storypark’s technical page</a> describes SOC 2 Type I and says it is working towards Type II. We haven’t reviewed an auditor’s report or independently confirmed what happens to individual requests. Ask whether a newer report covers Assist and its suppliers. <a href="/app-security/">What the different reports can tell you</a>.</p>
-<blockquote data-label="Copy questions for the director">Could you tell me who can see a group story containing my child, which AI writing tools are enabled and whether we can receive written updates without AI processing? If we leave, what access ends and which records are kept?</blockquote>
+<blockquote data-label="Copy questions for the director">Could you show me a made-up group story and who can see it, including adults invited by other families? How do staff check background faces and profile pictures? Which Assist tools are enabled and what earlier notes can staff include? Can we get private written updates without AI processing, and how will relief staff know? When we leave, whose access ends, what stays and who handles removal requests?</blockquote>
 <p><a href="https://www.storypark.com/au/privacy-policy">Storypark’s Australian privacy policy</a> · <a href="/school-photo-consent/">Set your photo preferences</a></p>
 <script defer src="/activities.js"></script>
 """)
@@ -255,6 +269,13 @@ guide('app-security','What evidence is behind the school app’s security claims
 <h2>OWNA and Kidsoft</h2>
 <p><strong>Independent reporting.</strong> In <a href="https://www.themonthly.com.au/node/214225">Poster children, The Monthly</a> reported a family’s difficulty getting records removed and raised concerns about access to children’s information. The article also reports OWNA’s position that it disputed a breach had occurred and said most of the family’s information had been deleted. The article says OWNA later told the family it had removed personal information except required records, while the family still had concerns about retained photos. We haven’t independently established the current status of those historical concerns.</p>
 <p><strong>Provider statement.</strong> <a href="https://owna.com.au/blog/owna-group-iso-27001-certified/">OWNA Group says Sensiba awarded ISO/IEC 27001 certification</a> covering OWNA, Kidsoft and Infocare. We haven’t verified the certificate with the issuer. Ask for the certificate number, expiry and scope. Separately, ask for dated evidence of how the provider checks that access ends when requested. The reporting above concerned OWNA, not a finding about Kidsoft.</p>
+<h2>Does a photo go through AI?</h2>
+<p><strong>OWNA.</strong> The <a href="https://owna.com.au/ai-childcare-app/">provider describes drafting posts from photos</a>. Ask whether that feature is on at your centre and who checks the picture before processing. Its <a href="https://owna.com.au/privacy-policy/">privacy policy</a> also describes how a child might still appear in another family’s records after leaving.</p>
+<p><strong>Xplor Home.</strong> <a href="https://www.ourxplor.com/ai-for-education/">Xplor says customer data isn’t used to train public AI models</a>. That doesn’t establish how a particular observation was written. Ask which educator tools were used and whether you can keep bookings while choosing written updates without photos.</p>
+<h2>What happens if I close my account?</h2>
+<p><strong>ClassDojo.</strong> Class Story and School Story reach different audiences. <a href="https://help.classdojo.com/hc/en-us/articles/203730319-Data-Deletion-and-Retention">ClassDojo’s deletion guide</a> says Story posts can remain after a parent closes an account. Ask the school to check both places and confirm which posts it removed.</p>
+<p><strong>Seesaw.</strong> Ask the teacher whether a journal post was also published to a class blog. Start with the school for a removal request, as described in <a href="https://seesaw.com/privacy-policy/service-privacy-policy/">Seesaw’s school privacy policy</a>. Ask separately about blog copies and backups.</p>
+<p>These are provider descriptions. We haven’t checked your service’s settings or traced any child’s data. <a href="/school-photo-consent/">Copy a private request to your school or centre</a>.</p>
 <h2>What a school or centre can ask any supplier</h2>
 <ol><li><strong>Access.</strong> Which staff and contractors can see child records? Is a second sign-in factor required? Who reviews access logs and removes former staff?</li>
 <li><strong>Suppliers and AI.</strong> List each company that handles photos, text, backups or support tickets, where it processes them and how families are told about changes. Which features can be turned off?</li>

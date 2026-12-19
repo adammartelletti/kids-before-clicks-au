@@ -18,6 +18,12 @@
   enable.hidden = active;
   disable.textContent = active ? "Turn analytics off" : "Keep analytics off";
   disable.hidden = !active && (choice === 'no' || !!privateMode);
+  const focusKey = pref + '.focus';
+  try {
+    const returnTo = sessionStorage.getItem(focusKey);
+    sessionStorage.removeItem(focusKey);
+    if (returnTo === location.pathname) (active ? disable : enable).focus();
+  } catch { /* Storage may be unavailable. */ }
   form.addEventListener('click', event => {
     const button = event.target;
     if (button !== enable && button !== disable) return;
@@ -35,6 +41,7 @@
     }
     try { localStorage.setItem(pref, yes ? 'yes' : 'no'); }
     catch { status.textContent = 'Your browser could not save this choice.'; return; }
+    try { sessionStorage.setItem(focusKey, location.pathname); } catch {}
     location.reload();
   });
   if (!active) return;

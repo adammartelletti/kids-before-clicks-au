@@ -14,7 +14,13 @@ play.addEventListener('click', event => {
   play.hidden = true;
   screen.append(player);
   closePlayer.hidden = false;
-  player.focus();
+  const feature = screen.closest('.feature');
+  closePlayer.focus({preventScroll: true});
+  requestAnimationFrame(() => {
+    if (player.isConnected && document.activeElement === closePlayer) {
+      feature.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
+  });
 });
 closePlayer.addEventListener('click', () => {
   screen.querySelector('iframe')?.remove();

@@ -14,6 +14,7 @@ Use Python 3.10+ and Node.js 20+ from the repository root. No package installati
 python3 campaign/build-guides.py
 python3 campaign/check-site.py
 node campaign/test-film.cjs
+node campaign/test-copy.cjs
 node campaign/test-measurement.cjs
 ```
 

@@ -162,3 +162,13 @@ header{padding:17px 0}
 .apps dd{margin:4px 0 20px;font-size:.94em}
 @media(max-width:900px){.photo-series{grid-template-columns:1fr;gap:30px}.photo-series h2{max-width:23ch}}
 @media(max-width:600px){nav{flex-wrap:wrap;justify-content:flex-start;gap:10px 16px}}
+.article textarea[readonly]{display:block;width:100%;font:inherit;margin:12px 0;padding:12px}
+.controls{flex-wrap:wrap;gap:12px}
+.feature:has(iframe) .controls{padding:10px 0}
+#screen iframe{width:min(100%,max(320px,calc((100svh - 128px) * 1.77778)),1280px)}
+@media(max-width:420px){
+  .article:has(a[href="tel:000"]) h1{font-size:32px}
+  .lead h1{overflow-wrap:anywhere;font-size:min(13vw,50px)}
+  .controls a,#close-player{font-size:13px}
+  #close-player{padding:9px}
+}
