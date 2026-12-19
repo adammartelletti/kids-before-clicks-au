@@ -204,7 +204,5 @@ small{font-weight:800}
 .short div{min-width:0}
 @media(max-width:700px){.short{flex-direction:column;align-items:start}.short video{align-self:center}}
 @media print{.short video{display:none}}
-#contact textarea{display:block;width:100%;margin:10px 0 16px;padding:12px;font:inherit;color:inherit;border:1px solid var(--green);border-radius:5px;resize:vertical}
-#contact button{margin:0 8px 10px 0}
-#contact button[type=reset]{background:transparent;color:var(--green);text-decoration:underline}
-#contact output{display:block;min-height:1.6em}
+#contact :is(.vboutEmbedFormBox,form,fieldset,input,textarea,select,iframe){min-width:0;max-width:100%;box-sizing:border-box}
+#contact [role=status]:not(:empty){margin:1em 0}

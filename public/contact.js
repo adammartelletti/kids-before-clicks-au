@@ -1,36 +1,35 @@
-const draft = document.querySelector('#contact');
-const message = draft.querySelector('textarea');
-const statusLine = draft.querySelector('output');
-const copy = draft.querySelector('button[type=button]');
+(() => {
+  const contact = document.querySelector('#contact');
+  const button = contact.querySelector('button');
+  const status = contact.querySelector('[role=status]');
+  const wrapper = contact.querySelector('#vbtEFWrapper-203855');
+  button.hidden = false;
 
-// Keep the textarea unnamed and the controls non-submitting even without JS.
-draft.addEventListener('submit', event => event.preventDefault());
-draft.querySelectorAll('button').forEach(button => { button.hidden = false; });
+  button.addEventListener('click', () => {
+    button.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Loading contact form…';
 
-function clearStatus() {
-  statusLine.textContent = '';
-  message.setCustomValidity('');
-}
-message.addEventListener('input', clearStatus);
-draft.addEventListener('reset', () => {
-  clearStatus();
-  message.focus();
-});
+    // A downloaded script can still leave an empty form. Allow a late render.
+    const observer = new MutationObserver(() => {
+      if (!wrapper.querySelector('textarea, input:not([type=hidden]), iframe')) return;
+      observer.disconnect();
+      clearTimeout(timer);
+      button.hidden = true;
+      status.textContent = 'Contact form loaded.';
+    });
+    observer.observe(wrapper, { childList: true, subtree: true });
+    const timer = setTimeout(() => {
+      status.textContent = 'The form is taking longer than expected. You can email us instead.';
+    }, 12000);
 
-copy.addEventListener('click', async () => {
-  const text = message.value;
-  if (!text.trim()) {
-    message.setCustomValidity('Write a message before copying.');
-    message.reportValidity();
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(text);
-    if (message.value === text) statusLine.textContent = 'Copied to your clipboard. Nothing has been sent.';
-  } catch {
-    if (message.value !== text) return;
-    message.focus();
-    message.select();
-    statusLine.textContent = 'Use your device’s Copy command on the selected text. Nothing has been sent.';
-  }
-});
+    const script = document.importNode(contact.querySelector('template').content, true);
+    script.querySelector('script').addEventListener('error', () => {
+      clearTimeout(timer);
+      observer.disconnect();
+      if (document.activeElement === button) contact.querySelector('a[href^="mailto:"]').focus();
+      status.textContent = 'The form couldn’t load. Please use the email address above.';
+      button.hidden = true;
+    });
+    contact.append(script);
+  }, { once: true });
+})();

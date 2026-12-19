@@ -197,21 +197,21 @@ guide('social-media-age-restrictions','What does Australia’s social media ban 
 <h2>What to ask at the next school meeting</h2><p>“If someone contacts a student through a game at home and it affects them in class, who can a family talk to privately?” Ask for the contact in writing. Schools can use <a href="/schools/">this ten-minute briefing</a> to practise their response.</p>
 <p><a href="https://www.esafety.gov.au/educators/social-media-age-restrictions">eSafety guidance for educators</a></p>
 """)
-guide('contact','Contact us','Found a broken link, spotted a change in a game or have an idea for a family guide? You can draft a message here.',"""
+guide('contact','Contact us','Found a broken link, spotted a change in a game or have an idea for a family guide? Let us know.',"""
 <p><strong>We can’t take incident reports.</strong> If someone is in immediate danger in Australia, call <a href="tel:000">Triple Zero (000)</a>. <a href="/online-coercion/">Find official help and reporting services</a>.</p>
-<h2>How to reach us</h2>
-<p>Visit Kids Before Clicks on <a href="https://www.facebook.com/KidsBeforeClicks/">Facebook</a> or <a href="https://www.linkedin.com/company/kids-before-clicks/">LinkedIn</a>. If you see a Message button, you can paste your draft there, review it and send it yourself. Please keep personal details out of public comments.</p>
-<form id="contact" aria-labelledby="draft-title" autocomplete="off">
-<h2 id="draft-title">Draft a message</h2>
-<p id="delivery"><strong>Copy only.</strong> This page doesn’t send or save your message. Copying puts the text on your clipboard.</p>
-<p id="privacy">Include the guide title and what you’d like us to check. Leave out children’s names, school details, usernames, photos and incident details.</p>
-<label for="message"><strong>Your message</strong></label>
-<textarea id="message" rows="5" aria-describedby="delivery privacy" required></textarea>
-<button type="button" hidden>Copy message</button>
-<button type="reset" hidden>Clear draft</button>
-<output role="status" for="message"></output>
-<noscript>Select your draft and use your device’s Copy command.</noscript>
-</form>
+<section id="contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Send an enquiry</h2>
+<p><strong>Please leave out anything sensitive or identifying about a child.</strong> This includes names, schools, usernames, photos and incident details. For feedback on a guide, its title and what you’d like us to check are enough.</p>
+<p>Loading the form connects your browser to VBOUT. VBOUT processes your form enquiry so we can reply. Sending an enquiry does not give us permission to sign you up for a newsletter.</p>
+<p>If the form doesn’t load or you prefer email, write to <a href="mailto:hello@kidsbeforeclicks.au">hello@kidsbeforeclicks.au</a>.</p>
+<button hidden type="button" aria-controls="vbtEFWrapper-203855">Load contact form</button>
+<noscript><p>The form needs JavaScript. Please use the email address above.</p></noscript>
+<div role="status"></div>
+<div id="vbtEFWrapper-203855">
+  <div class="vboutEmbedFormBox" id="vboutEmbedFormBox-203855" data-vbtfc="9234b1b68ac51b21a2c9e2cddd78e1fa"></div>
+</div>
+<template><script async src="https://www.vbt.io/ext/vbtforms.js?lang=en" charset="utf-8"></script></template>
+</section>
 <script defer src="/contact.js"></script>
 """)
 
