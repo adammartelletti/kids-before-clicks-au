@@ -23,6 +23,7 @@ The [generator](campaign/build-guides.py) writes pages and the sitemap to [publi
 
 - [Sit With Them school session](campaign/parent-campaign.md) and [family handout](campaign/sit-with-them.pdf)
 - [Social drafts](campaign/social.md), [video one](campaign/01-next-video.md) and [video two](campaign/02-roblox.md)
+- [Australian search priorities](campaign/search/README.md) and [school invitation templates](campaign/school-outreach-template.md)
 - [Original proposal](campaign/founding-brief.md) and [formation meeting draft](campaign/formation.md). These record ideas, not evidence of registration.
 
 The film and its poster belong to their respective rights holders. The site links to Deutsche Telekom’s original upload. Font licences are included for [Manrope](public/manrope-license.txt) and [Source Serif](public/source-serif-license.txt). Public access does not grant blanket reuse rights over third-party material.
