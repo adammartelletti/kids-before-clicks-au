@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:02,000
+"Can I play Roblox?"
+
+2
+00:00:02,000 --> 00:00:04,000
+"Show me which game."
+
+3
+00:00:04,000 --> 00:00:06,000
+Whose account is signed in?
+
+4
+00:00:06,000 --> 00:00:09,000
+Check the age on it together.
+
+5
+00:00:09,000 --> 00:00:11,000
+Under nine?
+
+6
+00:00:11,000 --> 00:00:14,000
+Don't assume chat is off. Check together.
+
+7
+00:00:14,000 --> 00:00:17,000
+On your linked parent account, open Settings.
+
+8
+00:00:17,000 --> 00:00:20,000
+Choose Parental controls, then your child.
+
+9
+00:00:20,000 --> 00:00:23,000
+Under Settings you manage,
+
+10
+00:00:23,000 --> 00:00:25,000
+look for Communication.
+
+11
+00:00:25,000 --> 00:00:27,000
+Options vary. If shown, check
+
+12
+00:00:27,000 --> 00:00:31,000
+Experience chat and Direct chat separately.
+
+13
+00:00:31,000 --> 00:00:34,000
+Look for Gameplay coordination too.
+
+14
+00:00:34,000 --> 00:00:36,000
+It covers preset phrases.
+
+15
+00:00:36,000 --> 00:00:38,000
+Sit through a round.
+
+16
+00:00:38,000 --> 00:00:41,000
+"Who can join? Are you on a call as well?"
+
+17
+00:00:41,000 --> 00:00:44,000
+"If something feels odd, come and get me.
+
+18
+00:00:44,000 --> 00:00:47,000
+You won't be in trouble for telling me."
+
+19
+00:00:47,000 --> 00:00:49,000
+More help for families
+
+20
+00:00:49,000 --> 00:00:51,000
+KidsBeforeClicks.au
