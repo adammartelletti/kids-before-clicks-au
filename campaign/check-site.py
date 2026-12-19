@@ -50,8 +50,19 @@ for url, report in reports.items():
         assert dest.is_file(), (url, link)
         if target.fragment:
             assert target.fragment in reports[base.rstrip('/') + target.path].ids, (url, link)
-for slug in ('online-grooming', 'scary-videos', 'photo-request', 'online-coercion', 'sit-with-them'):
+for slug in ('online-grooming', 'scary-videos', 'photo-request', 'online-coercion', 'sit-with-them',
+             'parental-controls', 'principals', 'parents-and-citizens'):
     assert 'measurement.js' not in pages[base + slug + '/'].read_text(), slug
+
+for source, targets in {
+    '': ['/parental-controls/'],
+    'schools/': ['/principals/', '/parents-and-citizens/'],
+    'principals/': ['/school-newsletters/#week-one', '/sit-with-them/'],
+    'parents-and-citizens/': ['/principals/', '/sit-with-them.pdf'],
+    'parental-controls/': ['/roblox-parental-controls/'],
+}.items():
+    for target in targets:
+        assert target in reports[base + source].links, (source, target)
 apps = json.loads(Path(__file__).with_name('apps.json').read_text())
 assert len({app[0] for app in apps}) == len(apps)
 assert all(app[-1] in reports[base + 'school-apps/'].links for app in apps)

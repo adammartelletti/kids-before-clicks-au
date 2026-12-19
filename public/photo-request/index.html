@@ -23,6 +23,8 @@ input { flex: none; width: 1.3rem; height: 1.3rem; margin: .18rem 0 0; accent-co
 :focus-visible, label:focus-within { outline: 3px solid #993900; outline-offset: 2px }
 textarea, button { font: inherit; border-radius: .5rem; padding: .75rem; border: 2px solid #075950 }
 textarea { display: block; color: inherit; width: 100%; field-sizing: content; resize: vertical }
+/* Leave room for the copy instructions while the full text is selected. */
+textarea.manual-copy { max-height: 42vh; max-height: 42svh; scroll-margin-top: 12vh }
 button { font-weight: bold; color: white; background: #075950; margin-top: .75rem; cursor: pointer }
 #reset { background: white; color: #075950 }
 #status { margin-top: .5rem; min-height: 1.5em; font-weight: bold }
@@ -50,7 +52,7 @@ Leave all four unticked for private, individual photos only.
 </fieldset>
 <h2 id="heading">Your message</h2>
 <p id="hint">Review the wording before you copy. To copy by hand, select the text and choose Copy. You can edit it after pasting.</p>
-<textarea id="message" aria-labelledby="heading" aria-describedby="hint" readonly rows="12"></textarea>
+<textarea id="message" aria-labelledby="heading" aria-describedby="hint status" readonly rows="12"></textarea>
 <button type="button" id="copy">Copy message</button>
 <button type="button" id="reset">Reset to no photos</button>
 <p id="status" role="status"></p>
@@ -92,6 +94,7 @@ function update() {
     lines.push('Please don’t take, upload or share photos or videos of my child, even in the background. Please send a written update instead. If you need an image for a record, could you explain why, who can see it and how long you’ll keep it?', '');
   }
   lines.push('Please keep my child in the activity. How will relief staff and visiting photographers know our choices?', '', 'Could you confirm what you can put in place and let me know if there’s a form to complete? Thank you.');
+  message.classList.remove('manual-copy');
   message.value = lines.join('\n');
   statusLine.textContent = photos ? 'Message updated. Check each use below the first paragraph.' : 'Message updated for no photos or videos.';
 }
@@ -109,9 +112,13 @@ byId('copy').addEventListener('click', async () => {
     await navigator.clipboard.writeText(text);
     statusLine.textContent = message.value === text ? 'Copied. Paste into a private message to the school.' : 'An earlier message was copied. Copy again for your latest choices.';
   } catch {
-    message.focus();
-    message.select();
-    statusLine.textContent = 'Copy blocked. Use your device’s Copy command on the selected message.';
+    if (message.value !== text) return;
+    message.classList.add('manual-copy');
+    statusLine.textContent = 'Copy blocked. The whole message is selected. Choose Copy on your device.';
+    message.focus({ preventScroll: true });
+    message.setSelectionRange(0, text.length, 'backward');
+    message.scrollTop = 0;
+    message.scrollIntoView({ block: 'start' });
   }
 });
 update();

@@ -56,7 +56,36 @@ const url = pathToFileURL(process.env.PHOTO_TOOL || __dirname + '/index.html').h
     await page.waitForSelector('#message:focus');
     assert.deepEqual(await message.evaluate(el => [el.selectionStart, el.selectionEnd]), [0, noPhotos.length]);
     assert.match(await page.innerText('#status'), /Copy blocked/);
-    assert.deepEqual(requests, [url]);
+    // Reproduce C1 with a long request and no real clipboard access.
+    const phone = await browser.newPage({
+      viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true
+    });
+    phone.on('request', request => requests.push(request.url()));
+    phone.on('pageerror', error => errors.push(error.message));
+    await phone.goto(url);
+    await phone.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async () => { throw new DOMException('Denied', 'NotAllowedError'); } }
+    }));
+    await phone.tap('#private');
+    await phone.tap('#group');
+    const field = phone.getByRole('textbox', { name: 'Your message' });
+    const longText = await field.inputValue();
+    assert(longText.length > 800);
+    await phone.tap('#copy');
+    await phone.waitForSelector('#message:focus');
+    const status = phone.getByRole('status');
+    assert.match(await status.innerText(), /Copy blocked/);
+    const bounds = await field.boundingBox();
+    const instructions = await status.boundingBox();
+    console.log('Mobile selection and instructions', bounds, instructions);
+    assert(bounds.y >= 0 && bounds.y + bounds.height <= 568);
+    assert(instructions.y >= 0 && instructions.y + instructions.height <= 568);
+    assert.deepEqual(await field.evaluate(el => [el.selectionStart, el.selectionEnd, el.scrollTop]),
+      [0, longText.length, 0]);
+    await phone.tap('#reset');
+    assert.equal(await field.inputValue(), noPhotos);
+    assert(await phone.locator('#none:focus').count());
+    assert.deepEqual(requests, [url, url]);
     assert.deepEqual(errors, []);
     const plain = await browser.newPage({ javaScriptEnabled: false });
     await plain.goto(url);

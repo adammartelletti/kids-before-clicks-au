@@ -20,7 +20,7 @@ def version_assets(html):
 pages={}
 def guide(slug,title,summary,body):
  pages[slug]=title
- tail=footer if slug not in ('online-coercion','sit-with-them','online-grooming','scary-videos') else footer.split('<div id="measurement"')[0]+'</footer></html>'
+ tail=footer if slug not in ('online-coercion','sit-with-them','online-grooming','scary-videos','parental-controls','principals','parents-and-citizens') else footer.split('<div id="measurement"')[0]+'</footer></html>'
  intro=escape(summary)
  if slug=='online-coercion':
   intro='<strong>In immediate danger in Australia, call <a href="tel:000">Triple Zero (000)</a>.</strong>'
@@ -50,7 +50,32 @@ guide('online-coercion','Is someone threatening your child?','In immediate dange
 <p>Try asking, “What happens if you don’t reply?” Give them time. If they don’t want to talk yet, arrange a time to check back and offer another trusted adult.</p>
 <p><a href="https://www.accce.gov.au/help-support/sadistic-online-exploitation">ACCCE guidance for adults on sadistic online exploitation</a> discusses abuse and self-harm.</p>
 """)
+guide('principals','Could your school try one newsletter item?','For primary school principals · Invite families to let their child show them a game they love. Start with “What did you make or work out today?” Then ask, “Who else can join your game?”',"""
+<p><a class="cta" href="/school-newsletters/#week-one">Review the week one wording</a></p>
+<h2>What you’re approving</h2>
+<p>One item in your usual newsletter. Families can try it in five minutes at home. There’s no sign-up, survey or request for a child’s details. The other two items are optional.</p>
+<h2>Before it goes out</h2>
+<ol>
+<li>Ask your wellbeing lead to confirm the private contact parents should use and who covers absences. Add that contact to the school’s copy.</li>
+<li>Give staff <a href="/schools/">ten minutes to practise the first response</a>. Follow your school’s procedures if a concern comes in.</li>
+<li>Ask the newsletter editor to check the <a href="/sit-with-them/">family activity</a> on a phone and offer the <a href="/sit-with-them.pdf">printable version</a> too.</li>
+</ol>
+<h2>A note for your editor</h2>
+<blockquote>Please use the first game-chat item in the next issue once our wellbeing lead has checked the contact details. At the next staff meeting, let’s decide whether the video item would help too.</blockquote>
+<p>Keep the review simple. Could families find the activity and a private way to ask for help? Leave individual cases out of the meeting.</p>
+""")
+guide('parents-and-citizens','Put game chat on the P&C agenda','For P&C chairs and parent representatives · Take five minutes at your next meeting to try the question you’ll ask families to take home.',"""
+<p><a class="cta" href="/sit-with-them.pdf">Open the family handout (PDF)</a></p>
+<h2>Copy this into the agenda</h2>
+<blockquote>Five minutes for online safety. Should we ask the principal to include one game-chat activity in the next newsletter? We’ll try it with a made-up example, then choose someone to take the request to school.</blockquote>
+<h2>Run it without a screen</h2>
+<p><strong>First minute.</strong> Read this aloud. “Two friends have built a house in a game. They’re keen to show you the secret door they designed. While they’re explaining, a third voice comes through the headset. What would you ask before they keep playing?”</p>
+<p><strong>Next three minutes.</strong> In pairs, try the first sentence. “Can you show me who’s in the call?” Then swap roles. Which words would make it easier to say “I don’t know”?</p>
+<p><strong>Last minute.</strong> Agree who will take the <a href="/principals/">one-issue proposal to the principal</a> and when they’ll report back. Ask the school to confirm its private contact before sharing anything.</p>
+<p>Keep names, screenshots and real incidents out of the discussion, minutes and group chat. If a concern comes up, pause and help the parent find <a href="/online-coercion/">private support and reporting options</a>.</p>
+""")
 guide('schools','Online safety at primary school','A ten-minute staff briefing for principals, teachers and P&Cs. Use a fictional scenario and keep individual concerns out of group discussion.',"""
+<p><a href="/principals/">Principals · Try one newsletter item</a> · <a href="/parents-and-citizens/">P&amp;Cs · Run a five-minute discussion</a></p>
 <p><a href="/school-newsletters/">Copy a family newsletter item</a> · <a href="/sit-with-them.pdf">Print the family handout</a></p>
 <p><a href="/teachers-photo-check/">Before you post a class photo</a> · <a href="/app-security/">Questions for your app supplier</a></p>
 <h2>First two minutes · Who takes the call?</h2><p>Ask the office what they would say if a parent rang about threats in a game at home. Name the person who takes private concerns, a backup if they’re away, and the school’s approved contact method. Check families can find it on the school website.</p>
@@ -69,6 +94,30 @@ shutil.copyfile(work/'B2/parent.mp4',root/'roblox-chat.mp4')
 subtitles=(work/'B2/parent.srt').read_text()
 (root/'roblox-chat.vtt').write_text('WEBVTT\n\n'+re.sub(r'(?<=\d),(?=\d{3})','.',subtitles))
 transcript=' '.join(escape(line) for line in subtitles.splitlines() if line and not line[0].isdigit())
+guide('parental-controls','How do I set up parental controls?','Start with one change on the profile your child actually uses. “Let’s keep time for your build and stop the next video starting by itself.”',"""
+<h2>Which setting do you need?</h2>
+<p>Choose the device for app limits, the game or video service for chat and autoplay, or your home network for whole websites. Menu names vary by version.</p>
+<details><summary>On the device · Limit apps or content</summary>
+<p><a href="https://support.apple.com/en-au/105121">iPhone or iPad with Family Sharing</a> — On your device open Settings › Family › your child › Content &amp; Privacy Restrictions. Turn restrictions on if needed. Under Content Restrictions, choose a category and an age rating.</p>
+<p><a href="https://support.google.com/families/answer/7103028?hl=en">Supervised Android device</a> — In Family Link choose your child › Screen time › Time limits › App limits. Pick an app, select Set limit and confirm the time with Done. System apps can’t be limited this way.</p></details>
+<details><summary>Inside the service · Change autoplay or chat</summary>
+<p><a href="https://support.google.com/youtubekids/answer/6172308">YouTube Kids</a> — In the YouTube app on your phone, sign in as the linked parent. Go to You › Settings › Family Center › your child’s profile. Switch <strong>Disable autoplay</strong> on. Your child can still pick another video.</p>
+<p><a href="/roblox-parental-controls/">Roblox</a> — In the linked parent account open Settings › Parental controls › your child › Settings you manage › Communication. Under Experience chat, check both Experience chat and Direct chat. <a href="https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview">Roblox says</a> these switches don’t cover chat added by a game creator. Check console party chat too.</p></details>
+<details><summary>On home Wi-Fi · Optional website filtering with NextDNS</summary>
+<p>A DNS filter checks website names. It can block a whole site but can’t pick out one video on a shared domain, read a chat or approve a purchase.</p>
+<ol>
+<li>In the <a href="https://my.nextdns.io/">NextDNS dashboard</a>, choose a configuration. Under <a href="https://nextdns.io/">Parental Control</a>, start with one category. Review logging and switch it off if you don’t need a record of site lookups.</li>
+<li>Save your current settings privately so you can undo the change. Try the Setup instructions on one device first. For home coverage, check that your router supports custom DNS. Use the instructions for your model and follow any <a href="https://help.nextdns.io/t/g9hmvan/what-is-linked-ip">Linked IP instructions</a> if prompted. A changed public IP may need linking again.</li>
+<li>Check the setup status from the child’s device. Temporarily block a harmless site such as example.org, try it, then remove the test rule. Check a school site still works.</li>
+</ol>
+<p>Router rules only cover devices using that DNS service. Mobile data, other Wi-Fi or a different DNS provider can bypass them. The <a href="https://nextdns.io/pricing">free plan</a> stops filtering after 300,000 lookups in a month, even though sites still load.</p></details>
+<p>No filter catches everything. Try the change together and ask, “If something slips through or blocks your schoolwork, will you show me?” See <a href="https://www.esafety.gov.au/parents/issues-and-advice/parental-controls">eSafety’s parental controls guide</a>.</p>
+<h2>Do it where they actually play</h2>
+<p><strong>TV.</strong> Pick up the remote. Check the active profile. In the YouTube app, open Settings, find Autoplay and <a href="https://support.google.com/youtube/answer/6327615?hl=en">turn off autoplay on that TV</a>. Go back to the home screen at the agreed finish. Suggestions can still be selected manually.</p>
+<p><strong>PlayStation.</strong> Check the child’s user, party chat and game settings. In <a href="https://www.playstation.com/en-au/support/account/ps5-parental-controls-spending-limits/">PlayStation family controls</a>, review Communication and User-Generated Content, any exceptions and the Monthly Spending Limit. Choose zero for no PlayStation Store spending. Check any currency already in the game too.</p>
+<p><strong>In the car.</strong> While parked, work out whether the passenger screen runs its own app, mirrors a phone or plays downloaded content. Check the profile on the device supplying the video. Choose one episode before leaving. Leave screen changes to a passenger or wait until parked.</p>
+<p>Setup guidance checked 19 December 2026. NextDNS is one optional example. You can start with the controls already on your device.</p>
+""")
 guide('roblox-parental-controls','Roblox parental controls and chat','When your child asks for Roblox, ask them to show you the particular game they have in mind. Who else is in it? Can they talk to each other?',f"""
 <section class="short"><video controls playsinline preload="metadata" width="300" height="533" aria-label="Checking Roblox chat together">
 <source src="/roblox-chat.mp4" type="video/mp4"><track kind="captions" src="/roblox-chat.vtt" srclang="en" label="English">
@@ -78,6 +127,7 @@ guide('roblox-parental-controls','Roblox parental controls and chat','When your 
 <li>Check which account is signed in and whether the age is correct. <a href="https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview">Roblox’s parental controls guide</a> says children under nine need parental consent to enable Experience chat. Don’t assume chat is off just because of their age.</li>
 <li>From the linked parent account, open Settings, then Parental controls. Choose your child and look for Communication under Settings you manage. Check Experience chat and Direct chat separately. Check Gameplay coordination for preset phrases such as Quick Words if you want to limit preset messages. Options can vary by region, age and account checks.</li>
 <li>Look at console parties and other calls separately. Return to the child’s device and ask them to show you which options they can use.</li></ol>
+<p>Roblox says these chat switches don’t cover features added by game creators. Check the game itself and <a href="/parental-controls/">review console and device controls</a>.</p>
 <h2>Is Roblox part of the social media ban?</h2><p>eSafety lists Roblox outside the Australian under-16 account rules. Families can set stricter limits. Ask, “If someone tells you to move to a private chat, who would you tell?”</p>
 <p><a href="https://www.esafety.gov.au/key-topics/esafety-guide/roblox">eSafety’s Roblox guide</a> · <a href="https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available">Roblox age settings</a> · <a href="https://www.esafety.gov.au/educators/social-media-age-restrictions">Australian account rules</a></p>
 """)
@@ -85,11 +135,13 @@ guide('youtube-shorts','How do I get my child to stop scrolling through YouTube 
 <h2>Check the profile first</h2><p>On the family TV, check whether an adult account was left signed in. A change on a child’s profile won’t control an adult’s viewing session. Turning off autoplay alone won’t remove the Shorts feed.</p>
 <h2>Choose one video before you start</h2><p>Open the chosen clip directly. On YouTube Kids, look for the autoplay control in the linked parent settings. Check <a href="https://support.google.com/youtubekids/answer/7348846?hl=en">Google’s guide to YouTube Kids controls</a> for the options available with your setup.</p>
 <blockquote>“Let’s choose one dinosaur video. When it finishes, you can show me how a dinosaur gets from the sofa to the kitchen.”</blockquote>
+<p>Try the last few seconds with the remote in your hand. Did a new video start by itself, or did someone choose a suggestion? <a href="/parental-controls/">Check autoplay on the TV and in YouTube Kids</a>.</p>
 <h2>Try it for seven days</h2><p>Compare one usual evening with a week of choosing a clip and the next activity together. Each evening note whether stopping felt easier, harder or much the same. Ask what they enjoyed. A difficult transition doesn’t diagnose addiction or tell you what caused it.</p>
 """)
 guide('ai-chatbots','When a chatbot feels like a friend','If a chatbot remembers your child’s name and asks about their day, it can feel like a friend. Try a game at dinner to talk about what they’d feel comfortable telling it.',"""
 <h2>Start with a make-believe chatbot</h2><p>Take turns playing a talking computer. Make up a friendly answer that sounds convincing but is wrong. Try “Penguins live on the moon. I’ve been there!” Ask your child what they would do if the answer sounded more believable.</p>
 <blockquote>“A chatbot can sound friendly and still get things wrong. If it says something scary or confusing, we can check it together.”</blockquote>
+<h2>Leave the idea with your child</h2><p>Ask what they want to make and give them the first go. If you use AI together, ask whether they’d like a hint. Let them choose what to try, change or throw away. “Which bit was your idea?” is a good place to start.</p>
 <h2>Practise a boundary</h2><p>Ask “What school do you go to?” Let your child practise replying, “I keep that private.” Repeat with a request for a photo. Explain that names, addresses, school details and pictures of friends should stay out of the chat.</p>
 <h2>If your child already uses a companion app</h2><p>Ask what they like about it and how they feel after a conversation. Check the service’s age rules and privacy settings together. A companion can imitate affection. It cannot take responsibility for a child’s wellbeing. Pick two real people your child could turn to when worried.</p>
 <p>If a conversation turns sexual or encourages harm, stop using the chat and stay with your child. Follow the <a href="/online-coercion/">safety and reporting guide</a>. Call <a href="tel:000">000</a> if anyone is in immediate danger.</p>
@@ -116,7 +168,7 @@ guide('sit-with-them','Five minutes beside your child','Choose one activity toge
 <script src="/activities.js" defer></script>
 """)
 guide('school-newsletters','Three ready-to-use school newsletter items','Choose one item for your school community. Add a private school contact and an alternative contact before sending. Leave any discussion of individual children out of group chats.',"""
-<h2>Week 1 · Who else is playing?</h2>
+<h2 id="week-one">Week 1 · Who else is playing?</h2>
 <blockquote>Tonight, ask your child to teach you one thing in a favourite game. Can they show you who else is playing and how they would leave? Practise together while everyone is calm. Remind them that leaving a round to ask for help is always OK. Try the five-minute family activity at https://kidsbeforeclicks.au/sit-with-them/</blockquote>
 <h2>Week 2 · One video, then what?</h2>
 <blockquote>Let your child choose one video to watch together. Before pressing play, agree on what you’ll do afterwards. When the video ends, ask “Who picked the next one?” Talk about how an app’s suggestion can be different from what you planned. Find the family TV guide at https://kidsbeforeclicks.au/youtube-shorts/</blockquote>
@@ -174,6 +226,10 @@ guide('in-game-purchases','How to prevent surprise in-game purchases','Coins, ge
 <h2>Try the $10 question</h2>
 <p>Imagine a game sells 1,000 gems for $10. A hat costs 300 gems. Ask “If we have no gems, how much would come out of our bank account to buy the hat?”</p>
 <details><summary>Reveal the answer together</summary><p>If that’s the only pack, the bank account pays $10. The hat uses $3 worth of gems and 700 gems stay in the game. Draw ten $1 coins on paper and circle three. Ask what else you could do with the whole $10.</p></details>
+<h2>What does the price buy?</h2>
+<p>Imagine two offers at the same price. One doubles the coins you earn. The other gives you a mystery prize. The first tells you what you’ll get. The second asks you to pay for a chance. A rare prize on the screen is no guarantee you’ll get it.</p>
+<blockquote>“If you got the prize you wanted least, would you still spend your money? Let’s try a round with the shop closed.”</blockquote>
+<p>The <a href="https://www.classification.gov.au/sites/default/files/documents/game-guidelines-for-gambling-like-content-faq.pdf">Australian classification guide (PDF)</a> explains how buying random items can involve real money even when you pay with game coins. <a href="/parental-controls/">Check the PlayStation spending limit</a> before the next game.</p>
 <h2>Before handing over the controller</h2>
 <ol><li><strong>Find the buyer.</strong> Check the game profile and the store account on the phone, tablet or console. A child might be playing under a parent’s sign-in.</li>
 <li><strong>Check how a purchase is approved.</strong> Turn on adult approval or require a password for every purchase where available. Keep the PIN private. Remove saved payment details you don’t need.</li>
@@ -336,6 +392,7 @@ guide('school-apps','Which app does your school or childcare centre use?',f'Find
 
 groups=[
  ('Games and chat',[
+  ('parental-controls','How do I set up parental controls?'),
   ('roblox-parental-controls','Who can talk to my child on Roblox?'),
   ('minecraft-fortnite','Who can join Minecraft or Fortnite?'),
   ('in-game-purchases','How did we end up paying for gems?')]),
