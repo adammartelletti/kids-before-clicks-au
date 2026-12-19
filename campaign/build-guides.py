@@ -31,7 +31,7 @@ def version_assets(html):
 pages={}
 def guide(slug,title,summary,body):
  pages[slug]=title
- tail=footer if slug not in ('contact','video-prizes','who-is-playing','first-minute','online-coercion','sit-with-them','online-grooming','scary-videos','parental-controls','principals','parents-and-citizens') else footer.split('<div id="measurement"')[0]+'</footer></html>'
+ tail=footer if slug not in ('make-together','contact','video-prizes','who-is-playing','first-minute','online-coercion','sit-with-them','online-grooming','scary-videos','parental-controls','principals','parents-and-citizens') else footer.split('<div id="measurement"')[0]+'</footer></html>'
  intro=escape(summary)
  if slug=='online-coercion':
   intro='<strong>In immediate danger in Australia, call <a href="tel:000">Triple Zero (000)</a>.</strong>'
@@ -167,6 +167,25 @@ guide('video-prizes','“Can we get what they won in the video?”','Pause just 
 <p>Stop after the reveal. Draw a racetrack together. Let your child invent one rule that gives the snail a chance against the dragon. Play a round, swap racers and ask what they’d change.</p>
 <p>For a real shop screen, <a href="/in-game-purchases/">work out the dollar cost together</a>. For a way to finish watching, <a href="/youtube-shorts/">plan what comes after one video</a>.</p>
 <p><a href="https://www.classification.gov.au/sites/default/files/documents/game-guidelines-for-gambling-like-content-faq.pdf">Australian Classification’s guide (PDF, page 1)</a> explains how buying game currency can count as paying for a chance at a reward.</p>
+""")
+guide('make-together','What could we make after the video?','The robot in the video has just delivered a pizza. Before the next clip starts, try asking, “If you had a robot, what job would you give it?”',"""
+<p>Give them a minute. If they’ve got a different idea, follow that. Pick one of these five-minute starts with things you already have.</p>
+<h2>Program a paper robot</h2>
+<p>Draw nine squares in three rows. Let your child mark a start and a destination. Your finger is the robot. Move one square each time they point or say “up”, “down”, “left” or “right”.</p>
+<p>For a younger child, take one move at a time. Older kids can draw the whole route in arrows before you move. If you end up delivering pizza to the wrong house, ask, “Which arrow shall we change?”</p>
+<p>Already have an offline coding tool? Let them turn each arrow into a movement block and run the sequence. Try adding a roadblock and see what they change.</p>
+<h2>Make a picture stand up</h2>
+<p>Draw a picture on a piece of scrap card. “Can you make it stand up without holding it?” Let your child choose the folds. If it topples, try folding a wider strip along the bottom. Which version stands longer?</p>
+<p>Older kids could measure the base and model it in a 3D design tool. Turn it on screen to see the shape from underneath. The model can be the finished project.</p>
+<p>Thinking about 3D printing? Hot surfaces can burn, moving parts can catch fingers and printers can release ultrafine particles and chemicals.</p>
+<p>Before booking, ask about cost, age rules and supervision. “How do you keep children away from hot and moving parts? How do you capture emissions at the printer?” Leave printing and finishing to trained staff. The <a href="https://www.cdc.gov/niosh/bulletin/2024/safe-3d-printing.html">US NIOSH bulletin</a> explains the risks. It can’t tell you whether a particular workshop is safe.</p>
+<h2>Give the story a different ending</h2>
+<p>Fold a sheet into three panels. Your child draws what happened first, what went wrong and a surprise ending. Offer to write their words. Or use an offline drawing app to make three pictures and let them narrate as you flick through.</p>
+<h2>Would a hint help?</h2>
+<p>Let your child try first. With little ones, keep it between you. “What if the pizza arrived upside down?” They can keep the twist, change it or bin it.</p>
+<p>For an older child who wants a hint, check the AI service’s age, permission and privacy rules first. If the activity isn’t allowed or you’re unsure, skip it. Keep the controls with the adult and use made-up details. Leave out names, school details, photos, voices and your child’s work.</p>
+<blockquote>“Ask one question about a robot delivery that might go wrong. Leave the ending to us.”</blockquote>
+<p>Read the reply yourself first. If it’s suitable, ask, “Is that a question you want to use?” AI can get things wrong. Use AI as a tool for the story. If something worries your child, close the chat and talk it through together. <a href="/ai-chatbots/">Talk about why a chatbot can feel like a friend</a>.</p>
 """)
 guide('ai-chatbots','When a chatbot feels like a friend','If a chatbot remembers your child’s name and asks about their day, it can feel like a friend. Try a game at dinner to talk about what they’d feel comfortable telling it.',"""
 <h2>Start with a make-believe chatbot</h2><p>Take turns playing a talking computer. Make up a friendly answer that sounds convincing but is wrong. Try “Penguins live on the moon. I’ve been there!” Ask your child what they would do if the answer sounded more believable.</p>
@@ -502,6 +521,7 @@ groups=[
  ('media','Videos, photos and AI',[
   ('youtube-shorts','How do we stop at one video?'),
   ('video-prizes',pages['video-prizes']),
+  ('make-together','What could we make after the video?'),
   ('sharing-kids-photos','Can I share the first day of school photo?'),
   ('ai-chatbots','My child thinks the chatbot is a friend'),
   ('social-media-age-restrictions','What does the under-16 ban cover?')]),
