@@ -28,3 +28,16 @@ The [generator](campaign/build-guides.py) writes pages and the sitemap to [publi
 - [Original proposal](campaign/founding-brief.md) and [formation meeting draft](campaign/formation.md). These record ideas, not evidence of registration.
 
 The film and its poster belong to their respective rights holders. The site links to Deutsche Telekom’s original upload. Font licences are included for [Manrope](public/manrope-license.txt) and [Source Serif](public/source-serif-license.txt). Public access does not grant blanket reuse rights over third-party material.
+
+
+## Campaign branding and profiles
+
+The campaign name is Kids Before Clicks. The existing site remains at https://kidsbeforeclicks.au/ on Netlify; the domain is unchanged. The GoDaddy dashboard uses the campaign logo.
+
+Facebook: [Kids Before Clicks](https://www.facebook.com/KidsBeforeClicks/)
+
+YouTube: [Kids Before Clicks (@KidsBeforeClicks)](https://www.youtube.com/@KidsBeforeClicks)
+
+LinkedIn: [Kids Before Clicks](https://www.linkedin.com/company/kids-before-clicks/)
+
+The Facebook Page name appeared publicly as Kids Before Clicks after submission for review; final review status has not been independently verified. Recheck the website footer links against the current profiles. Social banner artwork still displays AUSTRALIA and needs a branding review.
