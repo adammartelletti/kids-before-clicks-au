@@ -1,0 +1,309 @@
+import json
+from pathlib import Path
+from html import escape
+from hashlib import sha256
+from xml.etree import ElementTree
+root=Path(__file__).resolve().parents[1]/'public'
+base='https://kidsbeforeclicks.au/'
+source=Path(__file__).resolve().parent
+home=(source/'home.html').read_text()
+footer=(source/'footer.html').read_text()
+header='''<header><a class="brand" href="/"><b>Kids Before Clicks</b></a><nav><a href="/#ella">Watch Ella</a><a href="/#guides">For parents</a><a href="/schools/">For schools</a><a href="/school-apps/">App directory</a><a href="/about/">About</a><a class="help" href="/online-coercion/">Get help now</a></nav></header>'''
+def version_assets(html):
+ for asset in ('site.css','film.js','activities.js','measurement.js'):
+  key=sha256((root/asset).read_bytes()).hexdigest()[:10]
+  html=html.replace(f'"/{asset}"', f'"/{asset}?v={key}"')
+ return html
+
+pages={}
+def guide(slug,title,summary,body):
+ pages[slug]=title
+ tail=footer if slug not in ('online-coercion','sit-with-them','online-grooming','scary-videos') else footer.split('<div id="measurement"')[0]+'</footer></html>'
+ p=root/slug
+ p.mkdir(exist_ok=True)
+ (p/'index.html').write_text(version_assets(f'''<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)} | Kids Before Clicks Australia</title>
+<meta name="description" content="{escape(summary)}"><link rel="canonical" href="{base}{slug}/"><link rel="icon" href="/icon.png">
+<meta property="og:title" content="{escape(title)}"><meta property="og:image" content="{base}icon.png">
+<link rel="stylesheet" href="/site.css">
+{header}
+<main class="article"><h1>{escape(title)}</h1><p>{escape(summary)}</p>{body}<hr><p><a href="/#guides">All family guides</a> · <a href="/sit-with-them.pdf">Printable family guide</a></p></main>{tail}'''))
+guide('online-coercion','When someone online is threatening your child','For parents and carers in Australia. This guide discusses coercion, sexual exploitation and self-harm without graphic detail.',"""
+<p><strong>Immediate danger or urgent risk of harm? Stay with your child and call <a href="tel:000">000</a>.</strong></p>
+<h2>“They’ll tell everyone if I stop.”</h2>
+<p>Put down what you’re doing. Take a breath. A child may be more worried about your reaction than the person threatening them.</p>
+<blockquote>“I’m glad you told me. I believe you. This isn’t your fault. You’re not in trouble. Are you safe right now?”</blockquote>
+<p>Listen without asking them to show you images or repeat the whole story. Explain who you need to involve to help keep them safe.</p>
+<h2>What to do now</h2><ol>
+<li>Stop replies. Don’t pay, send more material or confront the person. Stay nearby while you get help.</li>
+<li>If safe, note usernames, the service, links, dates and times. Don’t screenshot, download or share sexual images of a child or other illegal content. <a href="https://www.esafety.gov.au/report/how-to-collect-evidence">Read eSafety’s evidence advice</a>.</li>
+<li>Report the account through the platform and block it. <a href="https://www.accce.gov.au/report">Report suspected online child sexual exploitation to the Australian Centre to Counter Child Exploitation</a>. Contact local police for threats or coercion. Don’t wait for a platform response to seek help.</li>
+<li>Check back in later today. Ask who else they’d like beside them. Children and young people aged 5–25 can call <a href="tel:1800551800">Kids Helpline on 1800 55 1800</a>.</li></ol>
+<h2>What is 764?</h2><p>Australian police identify 764 as one group involved in sadistic online exploitation. Someone may build trust, then use fear or blackmail to pressure a young person into sexual acts, self-harm or harming others. You don’t need a group name to act on a threat.</p>
+<p>Look for demands that escalate, pressure to keep conversations secret or fear of missing a message. Withdrawal and changes in sleep can have many causes. On their own they don’t establish abuse.</p>
+<p>Try asking, “What happens if you don’t reply?” Give them time. If they don’t want to talk yet, arrange a time to check back and offer another trusted adult.</p>
+<p><a href="https://www.accce.gov.au/sites/default/files/2025-07/Sadistic%20Online%20Exploitation%20Factsheet_AFP-JPC3-ACCCE_Jul2025.pdf">Australian police briefing for adults (PDF)</a></p>
+""")
+guide('schools','Online safety at primary school','A ten-minute staff briefing for principals, teachers and P&Cs. Use a fictional scenario and keep individual concerns out of group discussion.',"""
+<p><a href="/school-newsletters/">Copy a family newsletter item</a> · <a href="/sit-with-them.pdf">Print the family handout</a></p>
+<p><a href="/teachers-photo-check/">Before you post a class photo</a> · <a href="/app-security/">Questions for your app supplier</a></p>
+<h2>First two minutes · Who takes the call?</h2><p>Ask the office what they would say if a parent rang about threats in a game at home. Name the person who takes private concerns, a backup if they’re away, and the school’s approved contact method. Check families can find it on the school website.</p>
+<h2>Minutes 3–6 · Practise the first response</h2>
+<blockquote>A student says, “Someone in my game says they’ll hurt my friend if I don’t do what they say. I promised I wouldn’t tell.”</blockquote>
+<p>Try saying, “Thank you for telling me. You’re not in trouble. Are you safe right now? I need to get help, and I’ll explain what happens next.”</p>
+<p>Keep the child safe. Call <a href="tel:000">000</a> for immediate danger. Listen without leading questions or investigating. Don’t promise secrecy or ask to see images. Follow your school’s child protection procedures for secure documentation, reporting and support.</p>
+<p>For WA public schools, use the <a href="https://www.education.wa.edu.au/web/policies/-/child-protection-in-department-of-education-sites-procedures-for-teachers">Department’s procedures for teachers</a>. A teacher who forms a belief on reasonable grounds of child sexual abuse must follow mandatory reporting requirements. An internal referral alone does not meet that duty. Other schools should use the procedures applicable to their sector and jurisdiction.</p>
+<h2>Minutes 7–9 · Give families a way in</h2><p>Publish the private school contact alongside this newsletter item. Keep any discussion of exploitation networks in the <a href="/online-coercion/">adult briefing</a>.</p>
+<blockquote>Tonight, let your child teach you their favourite game for five minutes. Ask, “Who can join?” and “What happens if you leave?” Tell them, “Even if you broke a rule, you won’t be in trouble for asking me for help.” Get the free family sheet at kidsbeforeclicks.au/sit-with-them.pdf. Please raise concerns privately with the school and keep children’s details out of group chats.</blockquote>
+<h2>Minute 10 · Agree on a follow-up</h2><p>Decide who will check in with the student and when. For the school-wide activity, ask families next week whether they tried the conversation. No names, screenshots or incident details needed.</p>
+""")
+guide('roblox-parental-controls','Roblox parental controls and chat','When your child asks for Roblox, ask them to show you the particular game they have in mind. Who else is in it? Can they talk to each other?',"""
+<h2>Is Roblox safe for a seven-year-old?</h2><p>Start with the experience your child wants to play. Ask them to show you a whole round. Check the content, whether strangers can join and what happens between rounds. If you’re uncomfortable with those answers, it’s reasonable to wait.</p>
+<h2>How to check chat</h2><ol><li>Check that the child is using their own account with the correct age. Roblox says chat is disabled for under-nines. If you see chat, stop and check the profile and any separate call.</li><li>From a linked parent account, open parental controls and select the child. Review the available communication permissions and restrict chat where offered. Options depend on age.</li><li>Check console parties and other calling apps separately. Return to the child’s device and check what they can actually open.</li></ol>
+<h2>Is Roblox part of the social media ban?</h2><p>eSafety lists Roblox outside the Australian under-16 account rules. Families can set stricter limits. Ask, “If someone tells you to move to a private chat, who would you tell?”</p>
+<p><a href="https://www.esafety.gov.au/key-topics/esafety-guide/roblox">eSafety’s Roblox guide</a> · <a href="https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available">Roblox age settings</a> · <a href="https://www.esafety.gov.au/educators/social-media-age-restrictions">Australian account rules</a></p>
+""")
+guide('youtube-shorts','How do I get my child to stop scrolling through YouTube Shorts?','You agreed on one video. By the time you find the remote, the next one has started. Try deciding together what happens when the first one ends.',"""
+<h2>Check the profile first</h2><p>On the family TV, check whether an adult account was left signed in. A change on a child’s profile won’t control an adult’s viewing session. Turning off autoplay alone won’t remove the Shorts feed.</p>
+<h2>Choose one video before you start</h2><p>Open the chosen clip directly. On YouTube Kids, look for the autoplay control in the linked parent settings. Check <a href="https://support.google.com/youtubekids/answer/7348846?hl=en">Google’s guide to YouTube Kids controls</a> for the options available with your setup.</p>
+<blockquote>“Let’s choose one dinosaur video. When it finishes, you can show me how a dinosaur gets from the sofa to the kitchen.”</blockquote>
+<h2>Try it for seven days</h2><p>Compare one usual evening with a week of choosing a clip and the next activity together. Each evening note whether stopping felt easier, harder or much the same. Ask what they enjoyed. A difficult transition doesn’t diagnose addiction or tell you what caused it.</p>
+""")
+guide('ai-chatbots','When a chatbot feels like a friend','If a chatbot remembers your child’s name and asks about their day, it can feel like a friend. Try a game at dinner to talk about what they’d feel comfortable telling it.',"""
+<h2>Start with a make-believe chatbot</h2><p>Take turns playing a talking computer. Make up a friendly answer that sounds convincing but is wrong. Try “Penguins live on the moon. I’ve been there!” Ask your child what they would do if the answer sounded more believable.</p>
+<blockquote>“A chatbot can sound friendly and still get things wrong. If it says something scary or confusing, we can check it together.”</blockquote>
+<h2>Practise a boundary</h2><p>Ask “What school do you go to?” Let your child practise replying, “I keep that private.” Repeat with a request for a photo. Explain that names, addresses, school details and pictures of friends should stay out of the chat.</p>
+<h2>If your child already uses a companion app</h2><p>Ask what they like about it and how they feel after a conversation. Check the service’s age rules and privacy settings together. A companion can imitate affection. It cannot take responsibility for a child’s wellbeing. Pick two real people your child could turn to when worried.</p>
+<p>If a conversation turns sexual or encourages harm, stop using the chat and stay with your child. Follow the <a href="/online-coercion/">safety and reporting guide</a>. Call <a href="tel:000">000</a> if anyone is in immediate danger.</p>
+<p><a href="https://www.esafety.gov.au/educators/training-for-professionals/professional-learning-program-teachers/ai-companions-information-sheet">eSafety information sheet for educators on AI companions</a></p>
+""")
+guide('minecraft-fortnite','Who can join your child in Minecraft or Fortnite?','Start with the game open and the headset on the table. Ask your child to show you how they get from the menu to playing with someone.',"""
+<h2>Minecraft · What kind of world is this?</h2><p>Ask whether the world is offline, shared with chosen friends or on a public server. A child may describe all three as “building with friends”. Check multiplayer access on the account they actually use and look at the player list together.</p>
+<p>For younger children, try a shared project at home. Build a bridge together in an offline world and let them explain their choices. You can enjoy the creative part while you decide when multiplayer is appropriate.</p>
+<h2>Fortnite · Who’s in the party?</h2><p>Ask which island or experience they want to play. Check the content rating for that experience and who can join the party. Review voice and text permissions, then check any separate console voice channel. Muting a microphone won’t stop other people’s voices coming through.</p>
+<h2>Practise leaving</h2><blockquote>“If someone starts asking personal questions, can you show me how you’d leave and get me?”</blockquote><p>Practise before the next round, without contacting strangers. Agree that it’s always OK to leave a game to get help, even if the team will be disappointed.</p>
+<p>Use eSafety’s <a href="https://www.esafety.gov.au/key-topics/esafety-guide/minecraft">Minecraft guide</a>, <a href="https://www.esafety.gov.au/key-topics/esafety-guide/fortnite">Fortnite guide</a> and <a href="https://www.esafety.gov.au/parents/issues-and-advice/gaming/understanding-online-gaming-features">guide to multiplayer features</a> to check settings.</p>
+""")
+guide('sit-with-them','Five minutes beside your child','Choose one activity together. Let your child lead. The ticks disappear when you reset the activity. Nothing you tick is sent to us.',"""
+<div class="activity"><strong>Try this together</strong>
+<label><input type="checkbox" autocomplete="off">Let your child pick a game, video or pretend chatbot from the choices below.</label>
+<label><input type="checkbox" autocomplete="off">Practise leaving or saying no together.</label>
+<label><input type="checkbox" autocomplete="off">Name two adults who could help, then say the promise aloud.</label>
+<output aria-live="polite"></output><button hidden type="button">Start again</button></div>
+<h2>With a game</h2><p>“Can you show me how a friend joins?” Let them point out the people they know. Ask “What if somebody you don’t know joins in?” Try finding the leave button together without starting a conversation with anyone.</p>
+<h2>With a video</h2><p>“Can you guess what it will offer us next?” Pause at the end. Ask who made that choice. Let your child pick an activity off the screen that continues the fun, like drawing a favourite animal.</p>
+<h2>With a pretend chatbot</h2><p>No app needed. Pretend to be a talking robot asking for a photo. Practise saying “I don’t share photos with robots. I’ll check with a grown-up.” Swap roles and let your child see you ask for help, too.</p>
+<h2>Finish with a promise</h2><blockquote>“You can tell me even if you clicked something, replied, or broke a rule. You won’t be in trouble for telling me.”</blockquote>
+<p>If they start telling you about something worrying, stop the activity. <a href="/online-coercion/">Here’s how to respond and get help</a>.</p>
+<script src="/activities.js" defer></script>
+""")
+guide('school-newsletters','Three ready-to-use school newsletter items','Choose one item for your school community. Add a private school contact and an alternative contact before sending. Leave any discussion of individual children out of group chats.',"""
+<h2>Week 1 · Who else is playing?</h2>
+<blockquote>Tonight, ask your child to teach you one thing in a favourite game. Can they show you who else is playing and how they would leave? Practise together while everyone is calm. Remind them that leaving a round to ask for help is always OK. Try the five-minute family activity at https://kidsbeforeclicks.au/sit-with-them/</blockquote>
+<h2>Week 2 · One video, then what?</h2>
+<blockquote>Let your child choose one video to watch together. Before pressing play, agree on what you’ll do afterwards. When the video ends, ask “Who picked the next one?” Talk about how an app’s suggestion can be different from what you planned. Find the family TV guide at https://kidsbeforeclicks.au/youtube-shorts/</blockquote>
+<h2>Week 3 · When a chatbot asks a question</h2>
+<blockquote>Try a game at dinner. Pretend you’re a friendly robot and ask, “Which school do you go to?” Practise saying, “I keep that private.” Now swap roles. Talk about which grown-ups your child can ask if a chatbot says something confusing or upsetting. No app needed. Read more at https://kidsbeforeclicks.au/ai-chatbots/</blockquote>
+<p><a href="/schools/">Return to the staff briefing</a> · <a href="/online-coercion/">Help with a disclosure</a></p>
+<script src="/activities.js" defer></script>
+""")
+guide('social-media-age-restrictions','What does Australia’s social media ban cover?','The under-16 rules concern accounts on certain services. Parents still have decisions to make about the family TV, games and messages.',"""
+<h2>What changed?</h2><p>Since 10 December 2025, covered platforms have had to take reasonable steps to prevent Australians under 16 from creating or keeping accounts. The list includes YouTube, Facebook, Instagram and TikTok. Check <a href="https://www.esafety.gov.au/parents/social-media-age-restrictions">eSafety’s guide for families</a> for the current list.</p>
+<h2>Does that include Roblox and YouTube Kids?</h2><p>eSafety lists Roblox and YouTube Kids outside these restrictions. That doesn’t settle whether an individual game or video is suitable for your child. Check the age guidance and settings for the particular service and the content they want to use.</p>
+<h2>Three checks after school</h2><ol><li><strong>TV.</strong> Open the profile picker together. Whose viewing history and recommendations are on screen? <a href="/youtube-shorts/">Choose a stopping point</a>.</li>
+<li><strong>Games.</strong> Ask what your child is playing inside Roblox. Review <a href="/roblox-parental-controls/">chat and the account age</a> separately from the game itself.</li>
+<li><strong>Headset.</strong> Ask “If you close the game, can anyone still talk to you?” Check for console parties and other calls. <a href="/minecraft-fortnite/">Walk through multiplayer together</a>.</li></ol>
+<h2>What to ask at the next school meeting</h2><p>“If someone contacts a student through a game at home and it affects them in class, who can a family talk to privately?” Ask for the contact in writing. Schools can use <a href="/schools/">this ten-minute briefing</a> to practise their response.</p>
+<p><a href="https://www.esafety.gov.au/educators/social-media-age-restrictions">eSafety guidance for educators</a></p>
+""")
+guide('about','About Kids Before Clicks Australia','Kids Before Clicks began with an Australian dad and a question about the gap between school advice and what happens at home.',"""
+<h2>Why sit beside them?</h2><p>“I’m playing Minecraft” might mean building alone, joining friends or chatting on a public server. The fastest way to understand the difference is to let your child show you. You don’t need to know the controls first.</p>
+<p>We make free activities for families and short briefings for schools. We’re an independent parent-led education project. We don’t claim registered charity status or take donations.</p>
+<h2>How we write the guides</h2><p>The questions come from concerns about raising children around games, videos and AI. We use AI to help draft and edit the site. The conversations are examples you can adapt to your family. They aren’t accounts of individual children.</p><p>For Australian reporting and safety guidance we use <a href="https://www.esafety.gov.au/parents">eSafety</a> and the <a href="https://www.accce.gov.au/">Australian Centre to Counter Child Exploitation</a>. For product controls we link to the provider’s guidance. Check current settings on the device you use. Each family can adapt the activities to suit their kids.</p>
+<h2>Privacy and support</h2><p>We don’t take incident reports. Please keep names, screenshots and identifying information out of public comments. <a href="/online-coercion/">Find official help for threats or exploitation</a>.</p>
+<p>Optional Google Analytics is off unless you choose to allow it on a supported page. The conversation activity and online coercion guide don’t load it. Our site is hosted by Netlify, which handles web requests. Playing Ella on our homepage connects to YouTube and shares your IP address and our site origin with the service.</p>
+""")
+guide('online-grooming','Online grooming in games: when a gift comes with a secret','Your child says a player gave them a rare item and wants to chat somewhere else. Start by thanking them for telling you.',"""
+<p><strong>If your child is in immediate danger, call <a href="tel:000">000</a> in Australia.</strong> If someone is already threatening them, <a href="/online-coercion/">follow these steps now</a>.</p>
+<blockquote>“You can like playing with someone and still say no to them. You don’t owe them anything for a present. I’m glad you told me.”</blockquote>
+<h2>What makes an invitation worrying?</h2>
+<p>A gift alone doesn’t tell you someone’s intentions. Pay attention to what they ask for in return. Someone building trust to exploit a child might ask them to hide the friendship, switch to a private chat, turn on a camera or send a photo. A child can feel protective of someone who has been kind to them.</p>
+<h2>If it happened today</h2>
+<ol><li>Stay with your child and pause contact. Ask “What happened next?” Give them time. Avoid taking over the account to investigate or confronting the player.</li>
+<li>If safe, note the service, username, time and profile link. Don’t save, screenshot or forward sexual images of children. <a href="https://www.esafety.gov.au/report/how-to-collect-evidence">Check what evidence is safe to collect</a>.</li>
+<li><a href="https://www.accce.gov.au/report">Report suspected online grooming or sexual exploitation to the Australian Centre to Counter Child Exploitation</a>. You can do this even if you don’t know the person’s real name. Report and block the account in the game too.</li></ol>
+<h2>Practise on a quiet day</h2>
+<p>Use two toys. One says, “I gave you a treasure. Now you have to keep our chats secret.” Ask your child to show the other toy what to do.</p>
+<details><summary>What if they say “But I promised”?</summary><p>“You can always break a promise to get help. Let’s put the game down together. Who else could we tell if I wasn’t here?”</p></details>
+<p>Read <a href="https://www.esafety.gov.au/parents/issues-and-advice/grooming-or-unwanted-contact">eSafety’s guide to grooming and unwanted contact</a> or <a href="/roblox-parental-controls/">check Roblox chat settings together</a>.</p>
+""")
+guide('scary-videos','My child saw a scary video. What do I say?','Turn the screen away and sit beside them. You can help without asking them to find the video again.',"""
+<blockquote>“I’m here. You’re safe with me. You don’t have to watch any more. Would you like a cuddle or a bit of space?”</blockquote>
+<h2>In the first few minutes</h2>
+<p>Pause the video or switch off the TV. If your child is too upset to explain, let that wait. Try a familiar activity like getting a glass of water together. A child who tapped a link on purpose deserves the same calm response as one who stumbled across it.</p>
+<h2>When they’re ready to talk</h2>
+<p>Ask “How did it come up?” Listen for whether it played automatically, another child showed it to them, or someone sent it directly.</p>
+<ul><li><strong>It played next.</strong> Later, check which profile was signed in. Review autoplay and use the service’s reporting tools where appropriate. <a href="/youtube-shorts/">Make a plan for the next video</a>.</li>
+<li><strong>It happened at school.</strong> Tell a teacher privately where and when it happened. Ask who will check in with your child. Keep the clip out of the class group chat.</li>
+<li><strong>Someone sent it and demanded something.</strong> Stay nearby and stop replies. <a href="/online-coercion/">Get help with threats or pressure</a>. Call <a href="tel:000">000</a> if there’s immediate danger.</li></ul>
+<h2>Try a remote-control rehearsal</h2>
+<p>With the TV off, hand your child the remote. Say “Pretend a picture comes up that you don’t like. Show me what you could do.” Practise pressing pause, looking away or walking over to you. They can always leave without finding the right button.</p>
+<h2>Check back later</h2>
+<p>Try “How are you feeling about what came up earlier?” If distress continues or you’re worried about changes in their sleep or behaviour, speak with your GP.</p>
+<p><a href="https://www.esafety.gov.au/parents/children-under-5/encourage-your-child-to-ask-for-help">eSafety’s advice on helping young children ask for help</a></p>
+""")
+guide('in-game-purchases','How to prevent surprise in-game purchases','Coins, gems and skins can make it hard to see what costs real money. Check the account your child actually uses, especially on a shared device.',"""
+<h2>Try the $10 question</h2>
+<p>Imagine a game sells 1,000 gems for $10. A hat costs 300 gems. Ask “If we have no gems, how much would come out of our bank account to buy the hat?”</p>
+<details><summary>Reveal the answer together</summary><p>If that’s the only pack, the bank account pays $10. The hat uses $3 worth of gems and 700 gems stay in the game. Draw ten $1 coins on paper and circle three. Ask what else you could do with the whole $10.</p></details>
+<h2>Before handing over the controller</h2>
+<ol><li><strong>Find the buyer.</strong> Check the game profile and the store account on the phone, tablet or console. A child might be playing under a parent’s sign-in.</li>
+<li><strong>Check how a purchase is approved.</strong> Turn on adult approval or require a password for every purchase where available. Keep the PIN private. Remove saved payment details you don’t need.</li>
+<li><strong>Check the balance.</strong> A gift card or leftover coins may still be available to spend. Decide together whether your child needs to ask before using them.</li></ol>
+<blockquote>“If you see a price, coins or a countdown, put the controller down and come get me. It’s okay if the offer disappears.”</blockquote>
+<h2>Already been charged?</h2>
+<p>Find the receipt and identify the store that billed you. Check whether the charge repeats. Use the store’s official support service to ask about refunds and manage any subscription. If the payment is unfamiliar, contact your bank directly.</p>
+<p><a href="https://www.esafety.gov.au/parents/issues-and-advice/gaming/how-to-manage-money-in-games">eSafety’s guide to money in games</a> · <a href="/online-grooming/">What if another player offers to pay?</a></p>
+""")
+guide('sharing-kids-photos','Before you share a photo of your child','A first-day photo can reveal a school, a street and a regular drop-off time. Take a minute to check the picture and the people who will see it.',"""
+<p><a href="/a-message-from-ella/">Watch and discuss A Message from Ella, an AI awareness film for adults</a></p>
+<p><a href="/school-photo-consent/">Need to say no to a school or childcare post? Copy a message here.</a></p>
+<h2>Show them the photo first</h2>
+<blockquote>“I’d love to send this to Nan. Do you want me to send this one, take another one or keep it just for us?”</blockquote>
+<p>Give them a real choice. If they say no, put the phone away. If they’re too young to understand who will see it, consider keeping the photo offline.</p>
+<h2>Look around the edges</h2>
+<ul><li><strong>Zoom in.</strong> Check uniform badges, bag tags, house numbers, street signs and names on certificates.</li>
+<li><strong>Read the caption.</strong> Could someone work out where your child will be every Tuesday? Leave out routines and check location sharing before sending.</li>
+<li><strong>Check the background.</strong> Is another child recognisable? Ask their parent or carer before sharing, or choose another shot.</li></ul>
+<h2>What could you send instead?</h2>
+<p>Try a close-up of two new shoes beside a favourite lunchbox. Send it directly to the people you chose. Even in a private group, someone can save or forward a photo.</p>
+<h2>When someone else posts a photo</h2>
+<p>Send a private message so you don’t draw more attention to the image.</p>
+<blockquote>“Thanks for taking photos at the party. We’re keeping pictures of the kids off social media. Could you please take down the group shot and let me know when it’s gone?”</blockquote>
+<p>If the school shared it, ask the office to check your family’s photo permissions and explain where the image appeared. Ask for the changes you want in writing.</p>
+<p><a href="https://www.esafety.gov.au/parents/issues-and-advice/privacy-child">eSafety’s advice on children’s privacy</a> · <a href="/ai-chatbots/">Talk about photos and AI chatbots</a></p>
+""")
+guide('a-message-from-ella','A Message from Ella: would they want us to post it?','A couple sit down in a cinema. On the big screen, their young daughter appears as an adult. She has something to say about the photos they shared.',"""
+<p><strong>For parents and carers.</strong> The film discusses identity theft, bullying and sexual exploitation. Preview it privately before deciding whether to share it.</p>
+<p><a class="cta" href="https://www.youtube.com/watch?v=F4WZ_k0vUDM" rel="noreferrer">Watch A Message from Ella on YouTube ↗</a></p>
+<p>Deutsche Telekom made this short film for its 2023 <a href="https://www.telekom.com/en/newsroom/latest-updates/media-information/2023/9/sharewithcare-children-s-images-deserve-protection-on-the-net">#ShareWithCare campaign</a>. Ella is fictional. The filmmakers used AI to imagine her grown up. The story shows possible consequences of sharing childhood photos online.</p>
+<h2>Whose story are we telling?</h2>
+<p>It’s the first day of school. The bag looks enormous, the socks are already falling down and your child is beaming. You want the whole family to see it.</p>
+<p>Now imagine your child at 15, sitting beside a new friend who has just found that photo. Which parts of the story would your child want to tell for themselves?</p>
+<p>AI tools can change a face or make someone appear to say something they never said. But a photo doesn’t have to be altered to travel further than you planned. A relative can forward it with one tap.</p>
+<h2>Try one change today</h2>
+<p>Open a photo you’ve already posted. Look at it together and ask, “Are you still happy for people to see this?” If the answer is no, take it down and ask anyone who shared it to do the same. If your child is too young to decide, review who can see it and consider keeping it offline.</p>
+<p><a href="/sharing-kids-photos/">Check a school photo before sharing it</a> · <a href="https://www.esafety.gov.au/parents/issues-and-advice/privacy-child">Australian privacy advice from eSafety</a></p>
+<h2>A note to share with other parents</h2>
+<blockquote>What if your child could talk to you from 15 years in the future about the photo you’re about to post? In A Message from Ella, AI gives a fictional girl that chance. It’s a powerful watch for adults and touches on child exploitation. Before the next family photo goes online, try asking, “Who would you like to see this?” Give them the option to say nobody. Watch Deutsche Telekom’s short film at https://www.youtube.com/watch?v=F4WZ_k0vUDM</blockquote>
+<script src="/activities.js" defer></script>
+""")
+guide('school-photo-consent','Can I say no to school and daycare photos on social media?','Yes. You can tell the school or centre you don’t want your child in public posts. You can still ask for a private update about their day.',"""
+<p>At drop-off, a teacher takes a photo of the kids building a bridge. You’d love to see it. You might feel quite differently about the same picture appearing in an ad for next year’s enrolments.</p>
+<h2>When someone asks on the spot</h2>
+<blockquote data-label="Copy a quick reply">Thanks for checking. Please keep my child out of photos and videos for social media. Can they stay in the activity while you take a picture of what they’ve made?</blockquote>
+<h2>If the form only has one tick box</h2>
+<p>Ask what a yes covers before signing. A learning record for staff, an update for your family, a group story, a newsletter anyone can open and a public Facebook post all have different audiences. Ask how the service can record your choices separately.</p>
+<blockquote data-label="Copy private updates request">We’re happy to receive photos privately through our family account. Please don’t include our child in group posts to other families, public newsletters, websites, social media or promotional material. If the app can’t limit who sees a photo, a written update is fine. Could you confirm how you’ve recorded this and how relief staff and visiting photographers will know?</blockquote>
+<h2>If you would prefer no photos at all</h2>
+<blockquote data-label="Copy no photos request">Please don’t take or upload photos or videos of our child. We’d prefer written updates. If there’s a record you believe you have to make, could you explain why, who can see it and how long you need to keep it? Please let us know how our child can take part without being photographed.</blockquote>
+<h2>If a photo is already online</h2>
+<p>Contact the director or principal privately. Give the date and link rather than reposting the photo. If there’s a safety issue, call the office directly and ask for urgent removal.</p>
+<blockquote data-label="Copy removal request">Could you please remove the post showing my child, check where else it was shared and confirm what you’ve taken down? Please update our photo preferences before the next event and let me know who I can speak to about any copies that remain.</blockquote>
+<p>Keep a copy of the reply. If the issue continues, ask for the service’s privacy complaints process. The <a href="https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/children-and-young-people">Australian privacy regulator explains</a> why the rules can differ between private services and government schools. These messages are requests you can adapt to your situation.</p>
+<p><a href="/school-apps/">Find your family’s app</a> · <a href="/teachers-photo-check/">Share the staff checklist</a></p>
+<script defer src="/activities.js"></script>
+""")
+guide('teachers-photo-check','Before you post the class photo','A family said yes to a learning update. Would they expect that same photo to appear in the school’s open day campaign?',"""
+<h2>Try this at the next staff meeting</h2>
+<p>Three children finish building a bridge. One family accepts private updates only. Another has asked for no photos. The third is happy for the school to post publicly. A visiting photographer arrives. Who checks the instructions before the camera comes out?</p>
+<p>One way to keep everyone involved is to leave the children building. Later, photograph the bridge on its own, check the background for names and explain how the children solved the problem of the middle falling down.</p>
+<h2>Before taking the photo</h2><ul>
+<li>Agree who will check the current permission record, including for visitors and relief staff. Keep family restrictions private.</li>
+<li>Ask the child as well. If they turn away or say no, put the camera down. Use the service’s approved equipment and follow its policy.</li>
+<li>Decide where this particular image will go. If the permission is unclear, pause and ask privately.</li></ul>
+<h2>Before sharing it</h2>
+<p>Check everyone in the frame, including the children in the background. Check the selected audience in the app. A later request to reuse the image on social media deserves a fresh check, even if an educator has already sent it to a family.</p>
+<h2>A note for the newsletter</h2>
+<blockquote data-label="Copy newsletter note">Would you like to change how we share photos of your child? Please speak to us privately about learning records, group updates, newsletters and public posts. Tell us which uses you’re comfortable with. We’ll explain the available options and how to update your preferences.</blockquote>
+<p>Before sending, add a named contact. Read <a href="https://www.acecqa.gov.au/sites/default/files/2025-06/NQF%20Online%20Safety%20Guide_1.pdf">ACECQA’s online safety guide for early learning services</a> and <a href="https://www.esafety.gov.au/newsroom/blogs/sharing-school-imagery-in-the-age-of-ai-risks-deepfakes-and-how-to-protect-students-and-staff">eSafety’s guidance on publishing school images</a>.</p>
+<script defer src="/activities.js"></script>
+""")
+guide('storypark-privacy','Who can see my child’s photos on Storypark?','A private app can still have a wider audience than you expect. Ask the educator to talk you through a group story using an example with no real children’s details.',"""
+<h2>Who else gets the story?</h2>
+<p>Imagine two children build a tower together. Both are added to one story. <a href="https://help.storypark.com/en/articles/1615697-educators-help-with-the-basics">Storypark’s educator guide</a> says people invited to the children’s profiles can see their shared story. That could include a relative invited by the other family. Ask which profiles and permissions apply before a photo is shared.</p>
+<p>A child can also appear in the background without being tagged. Checking the list of names won’t catch that. <a href="https://help.storypark.com/en/articles/56240-what-can-different-people-see-on-storypark">Storypark describes how names appear to different viewers</a>. Hiding a surname still leaves a face visible.</p>
+<h2>Does Storypark Assist send photos to AI companies?</h2>
+<p><strong>What Storypark says.</strong> Its <a href="https://help.storypark.com/en/articles/10114616-storypark-assist-fact-sheet">Assist fact sheet</a> says the features described exclude images, video and PDFs. Writing tools process selected text. Some drafting and summary functions can include a child’s first name, age, gender and earlier notes chosen by staff. Think about what a paragraph about your child’s day might reveal even without a photo.</p>
+<p>The sheet names OpenAI and Anthropic for language models, Tiptap for editing infrastructure and PromptLayer for managing AI requests. Their roles differ. The list alone doesn’t show which companies handled a particular entry.</p>
+<h2>Does “no training” mean “deleted immediately”?</h2>
+<p>No. Storypark says its partners don’t train models on customer data. The same sheet allows for partner retention of up to 30 days for abuse prevention, with a legal exception. Ask which tools are switched on at your service, what staff can include and what is retained for each one.</p>
+<h2>What evidence is available?</h2>
+<p><a href="https://www.storypark.com/uses/technical">Storypark’s technical page</a> describes SOC 2 Type I and says it is working towards Type II. We haven’t reviewed an auditor’s report or independently confirmed what happens to individual requests. Ask whether a newer report covers Assist and its suppliers. <a href="/app-security/">What the different reports can tell you</a>.</p>
+<blockquote data-label="Copy questions for the director">Could you tell me who can see a group story containing my child, which AI writing tools are enabled and whether we can receive written updates without AI processing? If we leave, what access ends and which records are kept?</blockquote>
+<p><a href="https://www.storypark.com/au/privacy-policy">Storypark’s Australian privacy policy</a> · <a href="/school-photo-consent/">Set your photo preferences</a></p>
+<script defer src="/activities.js"></script>
+""")
+guide('app-security','What evidence is behind the school app’s security claims?','If a family leaves on Friday, who can still open a photo on Monday? That’s a useful question to put to a provider, even when it has an audit badge.',"""
+<p><strong>Public records checked 19 December 2026.</strong> We compared provider documents, independent reporting and the Australian and New Zealand Safer Technologies 4 Schools (ST4S) register. We didn’t access children’s accounts, test live systems or inspect confidential audit reports. This review does not establish that any product is secure, insecure or legally compliant.</p>
+<h2>Seesaw, Schoolzine and pixevety</h2>
+<p><strong>Independent register.</strong> The <a href="https://st4s.edu.au/verify-a-badge/">ST4S badge register</a> listed the paid version of Seesaw as assessed in 2025 under framework 2025.1, with AI assessed. Ask which features that covered. <a href="https://help.seesaw.me/hc/en-us/articles/19753609060109-Visibility-settings-for-posts">Seesaw’s own guidance</a> explains how visibility can change between a journal, a class and a blog.</p>
+<p>We also found 2023 entries for paid Schoolzine and pixevety. <a href="https://st4s.edu.au/docs/how-long-is-an-assessment-valid-for/">ST4S says assessments last two years</a>. Those older entries alone can’t show current coverage. Ask for a renewal date. The public register is incomplete, so a missing entry proves little either way.</p>
+<h2>Storypark and SOC 2</h2>
+<p><strong>Provider statement.</strong> <a href="https://www.storypark.com/uses/technical">Storypark identifies Type I</a>. A Type I report looks at the design of controls on a particular date. Type II also considers how they operated over a period. Ask for the dates, covered systems, exceptions and follow-up. See <a href="https://sensiba.com/resources/insights/six-reasons-to-do-soc-type-1-before-type-2/">the auditor’s explanation</a> and <a href="https://www.aicpa-cima.com/resources/download/illustrative-soc-2-r-report-with-description-and-assertion">AICPA’s example report</a>.</p>
+<p>A report covering the main app may leave questions about new AI tools. <a href="/storypark-privacy/">Read the Storypark Assist findings</a>.</p>
+<h2>OWNA and Kidsoft</h2>
+<p><strong>Independent reporting.</strong> In <a href="https://www.themonthly.com.au/node/214225">Poster children, The Monthly</a> reported a family’s difficulty getting records removed and raised concerns about access to children’s information. The article also reports OWNA’s position that it disputed a breach had occurred and said most of the family’s information had been deleted. The article says OWNA later told the family it had removed personal information except required records, while the family still had concerns about retained photos. We haven’t independently established the current status of those historical concerns.</p>
+<p><strong>Provider statement.</strong> <a href="https://owna.com.au/blog/owna-group-iso-27001-certified/">OWNA Group says Sensiba awarded ISO/IEC 27001 certification</a> covering OWNA, Kidsoft and Infocare. We haven’t verified the certificate with the issuer. Ask for the certificate number, expiry and scope. Separately, ask for dated evidence of how the provider checks that access ends when requested. The reporting above concerned OWNA, not a finding about Kidsoft.</p>
+<h2>What a school or centre can ask any supplier</h2>
+<ol><li><strong>Access.</strong> Which staff and contractors can see child records? Is a second sign-in factor required? Who reviews access logs and removes former staff?</li>
+<li><strong>Suppliers and AI.</strong> List each company that handles photos, text, backups or support tickets, where it processes them and how families are told about changes. Which features can be turned off?</li>
+<li><strong>Deletion.</strong> What must be retained, why, and for how long? When do links stop working? When do backup copies expire?</li>
+<li><strong>Incidents.</strong> Who tells the centre and families if access goes wrong? Can the supplier provide an independent summary of corrective work and when it was rechecked?</li></ol>
+<blockquote data-label="Copy evidence request">Could you share a dated summary of the independent checks on the app we use, including which features and suppliers were covered? Please explain any outstanding issues, how you check access is removed and who families can contact if something goes wrong. A redacted summary is fine. Please leave out children’s information.</blockquote>
+<p><a href="/school-apps/">Find the provider’s own documentation</a> · <a href="/school-photo-consent/">Ask about photo permissions</a></p>
+<script defer src="/activities.js"></script>
+""")
+apps=json.loads((source/'apps.json').read_text())
+sections=[
+ ('Early learning and childcare in Australia',apps[:9]),
+ ('Other early learning platforms, including overseas services',apps[9:16]),
+ ('School journals, notices and photo management',apps[16:])]
+directory=""
+for title,rows in sections:
+ directory+=f'<h2>{title}</h2><dl class="apps">'
+ for name,use,question,url in sorted(rows,key=lambda row:row[0].lower()):
+  directory+=f'<dt><a href="{escape(url)}">{escape(name)}</a></dt><dd>{escape(use)}<br><strong>Ask</strong> “{escape(question)}”</dd>'
+ directory+='</dl>'
+guide('school-apps','Which app does your school or childcare centre use?',f'Find your app among {len(apps)} services below. Each link opens the provider’s own information. The question beside it is for your teacher or director.',"""
+<p>Start with one real example. If a teacher puts a group photo in the app, can a grandparent linked to another child see it? If the answer is unclear, ask for a written update while you decide.</p>
+<p><a href="/storypark-privacy/">Read our Storypark findings</a> · <a href="/app-security/">Check audit and AI claims</a> · <a href="/school-photo-consent/">Copy a photo request</a></p>
+<p>Some of these products handle learning stories. Others handle administration, messages or consent. They aren’t interchangeable. Features vary by plan and service. Inclusion here doesn’t mean a product passed an audit or raised a concern.</p>
+"""+directory+'<p>Directory compiled 19 December 2026. For any other app, ask who can see, save and forward an update, and what happens when your child leaves.</p>')
+
+groups=[
+ ('Games and chat',[
+  ('roblox-parental-controls','Who can talk to my child on Roblox?'),
+  ('minecraft-fortnite','Who can join Minecraft or Fortnite?'),
+  ('in-game-purchases','How did we end up paying for gems?')]),
+ ('Something’s gone wrong',[
+  ('online-grooming','A player asked my child to keep a secret'),
+  ('scary-videos','My child saw a frightening video'),
+  ('online-coercion','Someone is threatening my child')]),
+ ('Videos, photos and AI',[
+  ('youtube-shorts','How do we stop at one video?'),
+  ('sharing-kids-photos','Can I share the first day of school photo?'),
+  ('ai-chatbots','My child thinks the chatbot is a friend'),
+  ('social-media-age-restrictions','What does the under-16 ban cover?')]),
+]
+library=''
+for heading, links in groups:
+ library+=f'<div><h3>{escape(heading)}</h3>'
+ for slug,label in links:
+  assert slug in pages
+  library+=f'<a href="/{slug}/">{escape(label)}</a>'
+ library+='</div>'
+(root/'index.html').write_text(version_assets(home.replace('{{header}}',header).replace('{{library}}',library)+footer))
+sitemap='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}{p}</loc></url>' for p in ['',*[s+'/' for s in pages]])+'</urlset>'
+ElementTree.fromstring(sitemap)
+(root/'sitemap.xml').write_text(sitemap+'\n')

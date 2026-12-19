@@ -1,0 +1,13 @@
+.DS_Store
+.netlify/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+__pycache__/
+private/
+campaign/linkedin-outreach.md
+campaign/search/semrush-au.json
+campaign/search/keywords-au.csv
+campaign/search/launch.md

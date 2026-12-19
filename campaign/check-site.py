@@ -1,0 +1,59 @@
+"""Validate the public build offline, using only the Python standard library."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+import json
+
+root = Path(__file__).resolve().parents[1] / 'public'
+base = 'https://kidsbeforeclicks.au/'
+pages = {base + path.relative_to(root).as_posix()[:-10]: path
+         for path in root.rglob('index.html')}
+locations = [item.text for item in ElementTree.parse(root / 'sitemap.xml').iter()
+             if item.tag.endswith('}loc')]
+assert sorted(locations) == sorted(pages), 'Sitemap differs from generated pages'
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.links, self.ids, self.canonicals = [], set(), []
+        self.headings = 0
+        self.feed(path.read_text())
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if 'id' in data:
+            assert data['id'] not in self.ids, data['id']
+            self.ids.add(data['id'])
+        if tag == 'h1':
+            self.headings += 1
+        if data.get('rel') == 'canonical':
+            self.canonicals.append(data['href'])
+        for key in ('href', 'src'):
+            if data.get(key):
+                self.links.append(data[key])
+
+
+reports = {url: Page(path) for url, path in pages.items()}
+for url, report in reports.items():
+    assert report.headings == 1 and report.canonicals == [url], url
+    assert '{{' not in pages[url].read_text(), url
+    for link in report.links:
+        target = urlsplit(urljoin(url, link))
+        if target.hostname != 'kidsbeforeclicks.au':
+            continue
+        dest = root / target.path.lstrip('/')
+        if dest.is_dir():
+            dest /= 'index.html'
+        assert dest.is_file(), (url, link)
+        if target.fragment:
+            assert target.fragment in reports[base.rstrip('/') + target.path].ids, (url, link)
+for slug in ('online-grooming', 'scary-videos', 'online-coercion', 'sit-with-them'):
+    assert 'measurement.js' not in pages[base + slug + '/'].read_text(), slug
+apps = json.loads(Path(__file__).with_name('apps.json').read_text())
+assert len({app[0] for app in apps}) == len(apps)
+assert all(app[-1] in reports[base + 'school-apps/'].links for app in apps)
+assert f'directory of {len(apps)} services' in pages[base].read_text()
+print(f'{len(pages)} pages and {len(apps)} directory listings checked')

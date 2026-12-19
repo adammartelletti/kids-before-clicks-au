@@ -1,0 +1,19 @@
+name: Check campaign site
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 campaign/build-guides.py
+      - run: python3 campaign/check-site.py
+      - run: node campaign/test-film.cjs
+      - run: node campaign/test-measurement.cjs
+      - name: Require the generated site to match the commit
+        run: |
+          git diff --exit-code -- public
+          test -z "$(git ls-files --others --exclude-standard -- public)"
