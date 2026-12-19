@@ -2,9 +2,9 @@
 
 19 December 2026 · [Brief](BRIEF.md) · [Working agreement](AGENTS.md)
 
-**First wave** — Give separate workers A1, A2 and A3. They can start independently. A4 is a second research track. The coordinator handles R1 as results arrive. These are proposed assignments. No worker is scheduled by this file.
+**First wave assigned** — A1 through A8 started in separate checkouts from `a181e71`. Leave boxes open until review and integration. The coordinator handles R1 as results arrive.
 
-## Ready now
+## Assigned tasks
 
 - [ ] **A1 · Storypark evidence review** — `work/A1/`. Check the [published article](https://kidsbeforeclicks.au/storypark-privacy/) line by line against current documentation. Separate photos from text, model training from retention, and a Type I claim from a dated audit report. Deliver a source table, corrections and five questions a director can answer. Flag anything that requires private evidence.
 - [ ] **A2 · School and childcare photo choices** — `work/A2/`. Turn the [messages](https://kidsbeforeclicks.au/school-photo-consent/) and [staff checklist](https://kidsbeforeclicks.au/teachers-photo-check/) into a printable A4 parent sheet and one staff scenario. Cover private updates, no photos, visitors, group shots and removal. Check WA public school and early learning guidance separately. Include editable source, PDF, links and a print check.
