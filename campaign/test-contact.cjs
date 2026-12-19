@@ -6,8 +6,9 @@ const origin = 'https://site.invalid';
 const embed = 'https://www.vbt.io/ext/vbtforms.js?lang=en';
 const mock = `
   document.querySelector('#vboutEmbedFormBox-203855').innerHTML =
-    '<form onsubmit="return false"><label>Email <input type="email" required></label>' +
-    '<p><label>Message <textarea cols="60" required></textarea></label></p>' +
+    '<form novalidate><h1>Website enquiries</h1><label>First Name <input></label>' +
+    '<label>Email <input type="email" class="required"></label>' +
+    '<p><label>Message <textarea cols="60" class="required"></textarea></label></p>' +
     '<button type="submit">Send enquiry</button></form>';`;
 
 async function check(browser, width, mode) {
@@ -72,12 +73,24 @@ async function check(browser, width, mode) {
       assert(await email.evaluate(el => el === document.activeElement));
     } else {
       await status.filter({ hasText: 'Contact form loaded' }).waitFor();
+      const form = page.getByRole('form', { name: 'Website enquiries' });
+      assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
+      const heading = form.getByRole('heading', { level: 3 });
+      assert(await heading.evaluate(el => el === document.activeElement));
+      await page.keyboard.press('Tab');
+      const first = form.getByRole('textbox', { name: 'First Name' });
+      assert(await first.evaluate(el => el === document.activeElement && !el.hasAttribute('aria-required')));
       await page.keyboard.press('Tab');
       const field = page.getByRole('textbox', { name: 'Email' });
       assert(await field.evaluate(el => el === document.activeElement));
-      await field.fill('demo@example.invalid');
+      assert.equal(await field.getAttribute('aria-required'), 'true');
+      for (const invalid of [true, false]) {
+        await field.evaluate((el, state) => el.classList.toggle('vboutEmbedFormError', state), invalid);
+        assert.equal(await field.getAttribute('aria-invalid'), String(invalid));
+      }
       await page.keyboard.press('Tab');
-      await page.getByRole('textbox', { name: 'Message' }).fill('Synthetic guide feedback');
+      const message = form.getByRole('textbox', { name: 'Message' });
+      assert(await message.evaluate(el => el === document.activeElement && el.getAttribute('aria-required') === 'true'));
       await page.keyboard.press('Tab');
       assert(await page.getByRole('button', { name: 'Send enquiry' }).evaluate(el => el === document.activeElement));
     }
