@@ -50,12 +50,16 @@ for url, report in reports.items():
         assert dest.is_file(), (url, link)
         if target.fragment:
             assert target.fragment in reports[base.rstrip('/') + target.path].ids, (url, link)
-for slug in ('online-grooming', 'scary-videos', 'photo-request', 'online-coercion', 'sit-with-them',
+for slug in ('contact', 'online-grooming', 'scary-videos', 'photo-request', 'online-coercion', 'sit-with-them',
              'parental-controls', 'principals', 'parents-and-citizens'):
     assert 'measurement.js' not in pages[base + slug + '/'].read_text(), slug
 
 for source, targets in {
-    '': ['/parental-controls/'],
+    '': ['/parental-controls/', '/contact/'],
+    'contact/': ['/online-coercion/', 'tel:000'],
+    'photo-request/': ['/storypark-privacy/#group-stories'],
+    'school-photo-consent/': ['/storypark-privacy/#group-stories'],
+    'storypark-privacy/': ['/photo-request/', '/school-photo-consent/#remove-photo'],
     'schools/': ['/principals/', '/parents-and-citizens/'],
     'principals/': ['/school-newsletters/#week-one', '/sit-with-them/'],
     'parents-and-citizens/': ['/principals/', '/sit-with-them.pdf'],

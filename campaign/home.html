@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/site.css">
 <script defer src="/film.js"></script>
 {{header}}
-<main class="home">
+<main class="home" id="main" tabindex="-1">
 <section class="feature" id="ella" aria-labelledby="film-title">
 <div class="controls"><button id="close-player" hidden>← Close player</button><a href="/a-message-from-ella/">Read about the film</a><a href="https://www.youtube.com/watch?v=F4WZ_k0vUDM" rel="noreferrer" target="_blank">Open on YouTube ↗</a></div>
 <div id="screen">
@@ -30,7 +30,11 @@
 <span class="credit">Deutsche Telekom &nbsp; · &nbsp; 2023</span>
 </div>
 </section>
-<section id="guides" aria-labelledby="column-title">
+<section id="guides" aria-labelledby="topics-title">
+<nav class="topics" aria-labelledby="topics-title">
+<h2 id="topics-title">Find a parent guide</h2>
+<div>{{topics}}</div>
+</nav>
 <section class="photo-series" aria-labelledby="photo-title">
 <div><small>School and childcare photos</small><h2 id="photo-title">I’d love a photo of my child’s day. <em>Does it have to go on Facebook?</em></h2>
 <p>It’s OK to ask for a private update and say no to public posts. Here’s what to say at drop-off, on the enrolment form or after a photo goes up.</p>

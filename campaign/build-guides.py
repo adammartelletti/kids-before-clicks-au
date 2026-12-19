@@ -10,9 +10,20 @@ base='https://kidsbeforeclicks.au/'
 source=Path(__file__).resolve().parent
 home=(source/'home.html').read_text()
 footer=(source/'footer.html').read_text()
-header='''<header><a class="brand" href="/"><b>Kids Before Clicks</b></a><nav><a href="/#ella">Watch Ella</a><a href="/#guides">For parents</a><a href="/schools/">For schools</a><a href="/school-apps/">App directory</a><a href="/about/">About</a><a class="help" href="/online-coercion/">Get help now</a></nav></header>'''
+more_links='<a href="/#ella">Watch Ella</a><a href="/school-apps/">App directory</a><a href="/about/">About</a><a href="/contact/">Contact us</a>'
+header=f'''<header>
+<a class="skip" href="#main">Skip to content</a>
+<a class="brand" href="/"><b>Kids Before Clicks</b></a>
+<nav aria-label="Main">
+<a href="/#guides">For parents</a>
+<a href="/schools/">For schools</a>
+<div class="wide-links">{more_links}</div>
+<details><summary>More</summary>{more_links}</details>
+</nav>
+<a class="help" href="/online-coercion/">Get help now</a>
+</header>'''
 def version_assets(html):
- for asset in ('site.css','film.js','activities.js','measurement.js'):
+ for asset in ('site.css','film.js','contact.js','activities.js','measurement.js'):
   key=sha256((root/asset).read_bytes()).hexdigest()[:10]
   html=html.replace(f'"/{asset}"', f'"/{asset}?v={key}"')
  return html
@@ -20,7 +31,7 @@ def version_assets(html):
 pages={}
 def guide(slug,title,summary,body):
  pages[slug]=title
- tail=footer if slug not in ('online-coercion','sit-with-them','online-grooming','scary-videos','parental-controls','principals','parents-and-citizens') else footer.split('<div id="measurement"')[0]+'</footer></html>'
+ tail=footer if slug not in ('contact','online-coercion','sit-with-them','online-grooming','scary-videos','parental-controls','principals','parents-and-citizens') else footer.split('<div id="measurement"')[0]+'</footer></html>'
  intro=escape(summary)
  if slug=='online-coercion':
   intro='<strong>In immediate danger in Australia, call <a href="tel:000">Triple Zero (000)</a>.</strong>'
@@ -32,7 +43,7 @@ def guide(slug,title,summary,body):
 <meta property="og:title" content="{escape(title)}"><meta property="og:image" content="{base}icon.png">
 <link rel="stylesheet" href="/site.css">
 {header}
-<main class="article"><h1>{escape(title)}</h1><p>{intro}</p>{body}<hr><p><a href="/#guides">All family guides</a> · <a href="/sit-with-them.pdf">Printable family guide</a></p></main>{tail}'''))
+<main class="article" id="main" tabindex="-1"><h1>{escape(title)}</h1><p>{intro}</p>{body}<hr><p><a href="/#guides">All family guides</a> · <a href="/sit-with-them.pdf">Printable family guide</a></p></main>{tail}'''))
 guide('online-coercion','Is someone threatening your child?','In immediate danger in Australia, call Triple Zero (000).',"""
 <p>Stay with your child if it’s safe. If they might hurt themselves or someone else right now, call <a href="tel:000">000</a>. Don’t wait for screenshots or a completed form.</p>
 <p>This guide for adults discusses threats, sexual exploitation and self-harm.</p>
@@ -186,6 +197,24 @@ guide('social-media-age-restrictions','What does Australia’s social media ban 
 <h2>What to ask at the next school meeting</h2><p>“If someone contacts a student through a game at home and it affects them in class, who can a family talk to privately?” Ask for the contact in writing. Schools can use <a href="/schools/">this ten-minute briefing</a> to practise their response.</p>
 <p><a href="https://www.esafety.gov.au/educators/social-media-age-restrictions">eSafety guidance for educators</a></p>
 """)
+guide('contact','Contact us','Found a broken link, spotted a change in a game or have an idea for a family guide? You can draft a message here.',"""
+<p><strong>We can’t take incident reports.</strong> If someone is in immediate danger in Australia, call <a href="tel:000">Triple Zero (000)</a>. <a href="/online-coercion/">Find official help and reporting services</a>.</p>
+<h2>How to reach us</h2>
+<p>Visit Kids Before Clicks on <a href="https://www.facebook.com/KidsBeforeClicks/">Facebook</a> or <a href="https://www.linkedin.com/company/kids-before-clicks/">LinkedIn</a>. If you see a Message button, you can paste your draft there, review it and send it yourself. Please keep personal details out of public comments.</p>
+<form id="contact" aria-labelledby="draft-title" autocomplete="off">
+<h2 id="draft-title">Draft a message</h2>
+<p id="delivery"><strong>Copy only.</strong> This page doesn’t send or save your message. Copying puts the text on your clipboard.</p>
+<p id="privacy">Include the guide title and what you’d like us to check. Leave out children’s names, school details, usernames, photos and incident details.</p>
+<label for="message"><strong>Your message</strong></label>
+<textarea id="message" rows="5" aria-describedby="delivery privacy" required></textarea>
+<button type="button" hidden>Copy message</button>
+<button type="reset" hidden>Clear draft</button>
+<output role="status" for="message"></output>
+<noscript>Select your draft and use your device’s Copy command.</noscript>
+</form>
+<script defer src="/contact.js"></script>
+""")
+
 guide('about','About Kids Before Clicks Australia','Kids Before Clicks began with an Australian dad and a question about the gap between school advice and what happens at home.',"""
 <h2>Why sit beside them?</h2><p>“I’m playing Minecraft” might mean building alone, joining friends or chatting on a public server. The fastest way to understand the difference is to let your child show you. You don’t need to know the controls first.</p>
 <p>We make free activities for families and short briefings for schools. We’re an independent parent-led education project. We don’t claim registered charity status or take donations.</p>
@@ -281,6 +310,7 @@ guide('school-photo-consent','Can I say no to school and daycare photos on socia
 <h2>If the form only has one tick box</h2>
 <p>Ask what a yes covers before signing. A learning record for staff, an update for your family, a group story, a newsletter anyone can open and a public Facebook post all have different audiences. Ask how the service can record your choices separately.</p>
 <blockquote data-label="Copy private updates request">We’re happy to receive photos privately through our family account. Please don’t include our child in group posts to other families, public newsletters, websites, social media or promotional material. If the app can’t limit who sees a photo, a written update is fine. Could you confirm how you’ve recorded this and how relief staff and visiting photographers will know?</blockquote>
+<p>Does your centre use Storypark? <a href="/storypark-privacy/#group-stories">Ask about switching off group stories for your child</a> and how staff check the background of each photo.</p>
 <h2>If you would prefer no photos at all</h2>
 <blockquote data-label="Copy no photos request">Please don’t take or upload photos or videos of our child. We’d prefer written updates. If there’s a record you believe you have to make, could you explain why, who can see it and how long you need to keep it? Please let us know how our child can take part without being photographed.</blockquote>
 <h2 id="remove-photo">If a photo is already online</h2>
@@ -308,13 +338,18 @@ guide('teachers-photo-check','Before you post the class photo','A family said ye
 <p>Check everyone in the frame, including the children in the background. Check the selected audience in the app. A later request to reuse the image on social media deserves a fresh check, even if an educator has already sent it to a family.</p>
 <h2>A note for the newsletter</h2>
 <blockquote data-label="Copy newsletter note">Would you like to change how we share photos of your child? Please speak to us privately about learning records, group updates, newsletters and public posts. Tell us which uses you’re comfortable with. We’ll explain the available options and how to update your preferences.</blockquote>
-<p>Before sending, add a named contact. Read <a href="https://www.acecqa.gov.au/sites/default/files/2025-06/NQF%20Online%20Safety%20Guide_1.pdf">ACECQA’s online safety guide for early learning services</a> and <a href="https://www.esafety.gov.au/newsroom/blogs/sharing-school-imagery-in-the-age-of-ai-risks-deepfakes-and-how-to-protect-students-and-staff">eSafety’s guidance on publishing school images</a>.</p>
+<p>Before sending, add a named contact. Read <a href="https://www.esafety.gov.au/key-topics/online-tools-and-features/photo-and-video-sharing">eSafety’s advice on sharing photos and videos of children</a> and <a href="https://www.esafety.gov.au/newsroom/blogs/sharing-school-imagery-in-the-age-of-ai-risks-deepfakes-and-how-to-protect-students-and-staff">its guidance on publishing school images</a>.</p>
 <script defer src="/activities.js"></script>
 """)
 guide('storypark-privacy','Who can see my child’s photos on Storypark?','A private app can still have a wider audience than you expect. Ask the educator to talk you through a group story using an example with no real children’s details.',"""
 <h2>Who else gets the story?</h2>
 <p>Imagine two children build a tower together. Both are added to one story. <a href="https://help.storypark.com/en/articles/1615697-educators-help-with-the-basics">Storypark’s educator guide</a> says people invited to the children’s profiles can see their shared story. That could include a relative or specialist invited by the other family. Ask which profiles and permissions apply before a photo is shared.</p>
 <p>A child can also appear in the background without being tagged. Checking the list of names won’t catch that. <a href="https://help.storypark.com/en/articles/56240-what-can-different-people-see-on-storypark">Storypark describes how names appear to different viewers</a>. Hiding a surname still leaves a face visible.</p>
+<h2 id="group-stories">Can we keep private updates and skip group stories?</h2>
+<p>Ask the centre to check your child’s profile. <a href="https://help.storypark.com/en/articles/56091-educators-edit-or-archive-a-child-s-profile">Storypark’s educator guide</a> says turning off group stories stops educators at that service from selecting your child’s profile in a story with two or more children’s profiles. The steps can differ if the centre uses Storypark Chapter 2 or manages enrolments through another system.</p>
+<blockquote data-label="Copy a Storypark request">We’d like private updates only. Could you turn off group stories for our child and confirm who can see individual updates? Please keep our child in the activity and leave them out of photos and videos shared with other families, even in the background. A written update is fine too.</blockquote>
+<p>The setting controls whose profile staff select. Your child could still be in the background of someone else’s photo. Don’t assume the change removes old photos or ends anyone’s existing access. Ask who can still open earlier stories and what can be removed. Someone may already have saved a copy.</p>
+<p><a href="/photo-request/">Write a photo request</a> · <a href="/school-photo-consent/#remove-photo">Ask for an existing photo to be taken down</a></p>
 <h2>Does Storypark Assist send photos to AI companies?</h2>
 <p><strong>What Storypark says.</strong> Its <a href="https://help.storypark.com/en/articles/10114616-storypark-assist-fact-sheet">Assist fact sheet</a> says the features described exclude images, video and PDFs. Writing tools process selected text. Some drafting and summary functions can include a child’s first name, age, gender and earlier notes chosen by staff. Think about what a paragraph about your child’s day might reveal even without a photo.</p>
 <p>The sheet names OpenAI and Anthropic for language models, Tiptap for editing infrastructure and PromptLayer for managing AI requests. Their roles differ. The list alone doesn’t show which companies handled a particular entry.</p>
@@ -391,33 +426,35 @@ guide('school-apps','Which app does your school or childcare centre use?',f'Find
 """+directory+'<p>Directory compiled 19 December 2026. For any other app, ask who can see, save and forward an update, and what happens when your child leaves.</p>')
 
 groups=[
- ('Games and chat',[
+ ('games','Games and chat',[
   ('parental-controls','How do I set up parental controls?'),
   ('roblox-parental-controls','Who can talk to my child on Roblox?'),
   ('minecraft-fortnite','Who can join Minecraft or Fortnite?'),
   ('in-game-purchases','How did we end up paying for gems?')]),
- ('Something’s gone wrong',[
+ ('concerns','Something’s gone wrong',[
   ('online-grooming','A player asked my child to keep a secret'),
   ('scary-videos','My child saw a frightening video'),
   ('online-coercion','Someone is threatening my child')]),
- ('Videos, photos and AI',[
+ ('media','Videos, photos and AI',[
   ('youtube-shorts','How do we stop at one video?'),
   ('sharing-kids-photos','Can I share the first day of school photo?'),
   ('ai-chatbots','My child thinks the chatbot is a friend'),
   ('social-media-age-restrictions','What does the under-16 ban cover?')]),
 ]
 library=''
-for heading, links in groups:
- library+=f'<div><h3>{escape(heading)}</h3>'
+topics='<a href="#photo-title">School and childcare photos</a>'
+for anchor,heading,links in groups:
+ topics+=f'<a href="#{anchor}">{escape(heading)}</a>'
+ library+=f'<div><h3 id="{anchor}">{escape(heading)}</h3>'
  for slug,label in links:
   assert slug in pages
   library+=f'<a href="/{slug}/">{escape(label)}</a>'
  library+='</div>'
-(root/'index.html').write_text(version_assets(home.replace('{{header}}',header).replace('{{library}}',library)+footer))
+(root/'index.html').write_text(version_assets(home.replace('{{header}}',header).replace('{{topics}}',topics).replace('{{library}}',library)+footer))
 tool=(work/'B4/index.html').read_text()
 tool=tool.replace('<title>',f'<link rel="canonical" href="{base}photo-request/">\n<meta name="description" content="Prepare a private message to a school about how to use photos of your child. No names or account needed.">\n<title>')
 tool=tool.replace(' · Parent draft','').replace('Copy puts the message on your clipboard.', 'The starting choice is no photos. Both options decline video. Copy puts the message on your clipboard.')
-tool=tool.replace('</main>','<p><a href="/school-photo-consent/">Back to school photo choices and removal requests</a></p></main>')
+tool=tool.replace('</main>','<p>Using Storypark? <a href="/storypark-privacy/#group-stories">See what to ask about group stories</a>.</p><p><a href="/school-photo-consent/">Back to school photo choices and removal requests</a></p></main>')
 (root/'photo-request').mkdir(exist_ok=True)
 (root/'photo-request/index.html').write_text(tool)
 pages['photo-request']='Choose who sees school photos'
