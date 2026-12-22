@@ -1,6 +1,22 @@
 # Release audit · 22 December 2026
 
-Use this snapshot alongside the [queue](../../TODO.md). The 22-page entry is a historical release. The next useful step is to release the two guides already on main, subject to production approval.
+## R2 production release · 22 December 2026
+
+[Production](https://kidsbeforeclicks.au/) now serves [32f8fa1](https://github.com/adammartelletti/kids-before-clicks-au/commit/32f8fa1fe32dca1f0524772d38cd3decbf99a337).
+Netlify deployment `6b29f138587f8e004528d6c4` was ready. Previous deployment
+`6b269466f4d822f634dd0a0b` is the rollback target. Restoring it removes the
+two guides and the framing restrictions.
+
+The release commit passed hosted checks before promotion. DNS resolved normally.
+All 48 HTTPS bodies and the four expected headers matched on draft and production.
+The sitemap lists 30 pages. A video range request returned 206. Chrome at 320
+and 1440 CSS pixels followed both new guide links, opened and closed the mocked
+Ella player, exercised consent with a stub tag, started video with 20 caption
+cues and confirmed same-origin Contact framing and external frame blocking.
+Use direct links for external school resources. PDF viewer behaviour and real
+third-party delivery remain unverified.
+
+## Pre-release audit · historical snapshot
 
 ## What families can reach
 
