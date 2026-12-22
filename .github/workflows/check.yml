@@ -4,11 +4,16 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.16.0'
+          package-manager-cache: false
       - run: python3 campaign/build-guides.py
       - run: python3 campaign/check-site.py
       - run: node campaign/test-film.cjs
@@ -18,3 +23,15 @@ jobs:
         run: |
           git diff --exit-code -- public
           test -z "$(git ls-files --others --exclude-standard -- public)"
+      - name: Check contact and site behaviour with the runner's Chrome
+        env:
+          KBC_BROWSER_CHANNEL: chrome
+          KBC_BROWSER_MODULES: ${{ runner.temp }}/kbc-browser/node_modules
+        run: |
+          mkdir -p "$RUNNER_TEMP/kbc-browser"
+          cp campaign/browser/package{,-lock}.json "$RUNNER_TEMP/kbc-browser/"
+          (cd "$RUNNER_TEMP/kbc-browser" && npm ci --ignore-scripts --no-audit --no-fund)
+          node --version
+          google-chrome --version
+          node campaign/test-contact.cjs
+          node campaign/test-site.cjs

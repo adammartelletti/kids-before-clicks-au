@@ -1,6 +1,7 @@
-// Optional browser check with an existing Playwright installation. No network passthrough.
+// Offline browser check. All requests are intercepted.
+const headers = require('./test-headers.cjs');
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
+const { chromium } = require('./test-browser.cjs');
 const { resolve } = require('node:path');
 const origin = 'https://site.invalid';
 const embed = 'https://www.vbt.io/ext/vbtforms.js?lang=en';
@@ -19,13 +20,13 @@ async function check(browser, width, mode) {
   let release;
   const pending = new Promise(resolve => { release = resolve; });
   page.on('pageerror', error => unexpected.push(error.message));
-  await page.route('**/*', async route => {
+  await page.context().route('**/*', async route => {
     const request = route.request();
     const url = new URL(request.url());
     if (request.method() === 'GET') {
       if (url.origin === origin) {
         const path = url.pathname === '/contact/' ? '/contact/index.html' : url.pathname;
-        return route.fulfill({ path: resolve('public' + path) });
+        return route.fulfill({ headers, path: resolve('public' + path) });
       }
       if (url.href === embed) {
         requests.push(url.href);
@@ -103,7 +104,7 @@ async function check(browser, width, mode) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: process.env.KBC_BROWSER_CHANNEL });
   try {
     for (const width of [320, 1440]) {
       for (const mode of ['ready', 'blocked', 'slow', 'disabled']) await check(browser, width, mode);
